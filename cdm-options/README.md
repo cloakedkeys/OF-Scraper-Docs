@@ -13,6 +13,10 @@ This method is recommended for its reliability and independence from third-party
    * Client ID file (`client_id.bin`)
 2. Save both files to an easily accessible location.
 
+> ⚠️ **Use `-a web`, not `-a player`.** KeyDive's README runs `keydive -kw -a player`, which installs the Kaltura DRM test app from GitHub. That repository has been removed, so the install fails with `404 Client Error: Not Found`. Run `keydive -kw -a web` instead: it uses web playback and doesn't need the Kaltura app. Guides that copy the old command (such as the wvg wiki's AVD guide) fail the same way.
+
+Once the paths are set (below), run `ofscraper doctor` to check that both files are found.
+
 > ℹ️ **The default key mode is `manual`.** You only need to set the two file paths below.
 
 #### Changing via config manually
