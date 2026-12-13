@@ -1,34 +1,74 @@
 ---
-description: Example of scripts to change the program behaviour
+description: Ready-to-use scripts that change how OF-Scraper behaves
 ---
 
 # Scripts
 
-> ⚠️ **Python auto-detection:** All files must end with `.py` to be auto-detected by OF-Scraper as a Python script.
+Every script here is a complete file: copy it as it is, save it, and point OF-Scraper to it.
+
+## Using a script
+
+1. Copy the script into a text editor and save it with a name ending in `.py`, for example `C:\ofscraper\look_alikes.py` or `~/ofscraper/look_alikes.py`. The `.py` ending tells OF-Scraper to run it with Python.
+2. Point the setting to the file's full path. For a naming script, that's `naming_script` in the `script_options` section of `config.json`:
+
+   ```json
+   "script_options": {
+       "naming_script": "C:\\ofscraper\\look_alikes.py"
+   }
+   ```
+
+   In `config.json`, write each `\` in a Windows path twice, as above. You can also set it in the config menu, or for one run with `--naming-script`.
+3. Run OF-Scraper as usual. A script that fails is logged, and the file keeps its normal name.
+
+What each script is sent and expected to print is in [Script Options](../../getting-started/config-options/script-options.md).
 
 ## Naming Scripts
 
-Configure these in the `naming_script` setting in `config.json`.
+A naming script prints the full path a file is saved at.
 
-### rename jpeg to jpg
+### Rename jpeg to jpg
 
 ```python
-import sys
+# Saves .jpeg files as .jpg
 import json
 import pathlib
-def main():
-    input_json_str = sys.stdin.read()
+import sys
 
-    # 1. Parse the JSON string into a Python dictionary
-    data = json.loads(input_json_str)
-    # 2. Fix name
-    dir=data["dir"]
-    file=data["file"].replace("jpeg","jpg").strip()
-    filename=str(pathlib.Path(dir,file))
-    # 3. Print to stdout for output
-    print(filename, file=sys.stdout)
-    # 4. Print all information data to stderr
-    print(filename, file=sys.stderr)
-if __name__=="__main__":
-    main()
+data = json.load(sys.stdin)
+file = data["file"].replace(".jpeg", ".jpg")
+print(pathlib.Path(data["dir"], file))
 ```
+
+### Keep `:` `?` and other characters as look-alikes
+
+Windows file names can't hold `< > : " / \ | ? *`, so OF-Scraper removes them: a caption like `Q&A: what?` becomes `Q&A what`. This script names each file from its caption, with a look-alike in place of each of those characters, so it becomes `Q&A： what？ 3000.jpg` (the caption, then the media ID).
+
+The name the script is sent has those characters removed already, so it builds the name from the post's caption again. A post without a caption keeps its normal name.
+
+```python
+# Names files from the post's caption, with a look-alike in place of each
+# character a Windows file name can't hold, e.g. "Q&A: what?" -> "Q&A： what？ 3000.jpg"
+import html
+import json
+import pathlib
+import re
+import sys
+
+LOOK_ALIKES = str.maketrans({
+    "<": "＜", ">": "＞", ":": "：", '"': "＂", "/": "⧸",
+    "\\": "⧹", "|": "｜", "?": "？", "*": "＊",
+})
+MAX_TEXT = 100  # letters of caption to keep
+
+data = json.load(sys.stdin)
+name = pathlib.Path(data["file"])
+text = (data["post"] or {}).get("text") or ""
+text = html.unescape(re.sub(r"<[^>]*>", " ", text))  # OnlyFans captions are HTML
+text = re.sub(r"[\x00-\x1f\x7f]", " ", text).translate(LOOK_ALIKES)
+text = " ".join(text.split())[:MAX_TEXT].strip(" .")
+if text:
+    name = f"{text} {data['media_id'] or data['post_id']}{name.suffix}"
+print(pathlib.Path(data["dir"], name))
+```
+
+To change the name's layout, edit the `name = ...` line. To keep more or less of the caption, change `MAX_TEXT`.
