@@ -4,6 +4,7 @@
 
 ## Setup
 
+* [Beginner's Guide](getting-started/beginners-guide.md)
 * [Install](installation/README.md)
   * [Installing Prerequisites](installation/pre-install-guide/README.md)
   * [UV Install](installation/uv-install.md)
