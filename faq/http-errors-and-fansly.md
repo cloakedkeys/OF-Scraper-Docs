@@ -31,7 +31,15 @@ When a request fails, OF-Scraper pauses and retries several times. Frequent retr
 
 ## Something is not working
 
-Display debug output in the console:
+First, check your setup:
+
+```sh
+ofscraper doctor --online
+```
+
+It says what's wrong with your install, config, auth, FFmpeg, key files and folders (see [Start here](README.md#start-here-ofscraper-doctor)).
+
+Then display debug output in the console:
 
 ```sh
 ofscraper --output debug
@@ -43,7 +51,7 @@ Or write debug logs to your configuration folder:
 ofscraper --log debug
 ```
 
-Attach the log to a GitHub issue (or share it in Discord).
+Attach the log to a GitHub issue (or share it in Discord), together with the output of `ofscraper doctor --online`.
 
 ***
 
