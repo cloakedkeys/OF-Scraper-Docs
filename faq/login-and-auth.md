@@ -31,3 +31,13 @@ This usually means your authentication details are wrong, or you've been signed 
 ## Downloads fail with 403 after a reconnect or VPN switch
 
 OnlyFans download links are signed for the IP that fetched them. From 3.16.11, a link rejected with a 403 is fetched again and the download resumes from its `.part` file; 3.16.12 extends this to stories, highlights, and DRM video. Update if every remaining download fails after your IP changes.
+
+### Still getting 403s
+
+If downloads keep failing with `link was rejected (403)` or `AccessDenied`:
+
+1. Run `ofscraper doctor --online`. If the login and subscriptions pass, your auth and setup are fine, and the 403s come from the network the requests go through.
+2. Then check that network:
+   * **VPN:** try another server or country, or turn the VPN off. Some VPN addresses are refused.
+   * **VPS or server:** a connection that switches between IPv4 and IPv6 changes your IP between requests, so signed links are rejected. Make the machine use one of them, or run the scraper on your own computer to compare.
+   * **Internet provider:** some providers interfere with the downloads. Try another network, such as a phone hotspot, to tell.
