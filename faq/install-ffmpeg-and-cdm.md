@@ -60,3 +60,9 @@ See [CDM issues](../cdm-options/cdm-issues.md).
 ## It says to update to 3.14.7
 
 3.14.7 is the last of upstream's old `ofscraper` releases on PyPI, and it's older than this fork's code. Version 3.15.0 and later no longer show that message. From 3.16.2 the update check looks up `ofscraper-community`; from 3.17.0 it looks up the package you installed (`ofscraper-community`, or `ofscraper`, which `datawhores/OF-Scraper` now publishes from the same code).
+
+***
+
+## Errors after an update
+
+`No module named ...` or `cannot import name ...` after updating usually means an old install is still the one the `ofscraper` command starts. See [When an update leaves it broken](../installation/README.md#when-an-update-leaves-it-broken).

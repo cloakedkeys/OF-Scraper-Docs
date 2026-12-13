@@ -67,6 +67,26 @@ To get the latest changes on `main` before they're released, install from GitHub
 pip install git+https://github.com/cloakedkeys/OF-Scraper-Community
 ```
 
+## Updating
+
+1. **Back up your config folder first:** `.config/ofscraper` in your home folder (see [Config Location](../getting-started/config-options/config-location.md)). It holds `config.json`, your auth and each profile's settings. To restore it, copy it back.
+2. **Update the way you installed:**
+   * uv: `uv tool upgrade ofscraper-community` (see [UV Install](uv-install.md#upgrade))
+   * pipx: `pipx upgrade ofscraper-community`
+   * pip: `pip install --upgrade ofscraper-community`, with the same Python you installed it with
+3. **Check it:** run `ofscraper doctor`. Its `install` line shows the version and the Python that's running, and `ofscraper on PATH` warns when the `ofscraper` command starts a different install.
+
+### When an update leaves it broken
+
+Errors such as `No module named ...` or `cannot import name ...` after an update usually mean two installs are mixed up: often an old one in another Python version that the `ofscraper` command still starts. Don't copy files from GitHub into the install folder; reinstall instead:
+
+1. Back up your config folder, as above.
+2. Uninstall every copy: `pip uninstall ofscraper-community ofscraper` (repeat until pip says they're not installed), and `uv tool uninstall ofscraper-community` or `pipx uninstall ofscraper-community` if you used those.
+3. With several Pythons, uninstall from each one. On Windows, `py --list` lists them, and `py -3.11 -m pip uninstall ofscraper-community ofscraper` uninstalls from Python 3.11.
+4. Check that no `ofscraper` folder is left in any Python's `site-packages` folder, and delete one that is.
+5. Install again with one method from above.
+6. Run `ofscraper doctor` and check the `install` and `ofscraper on PATH` lines. On Windows you can also run a chosen Python's install directly: `py -3.13 -m ofscraper doctor`.
+
 ## Install via Docker
 
 [Docker](docker.md)
