@@ -16,7 +16,7 @@ uv installs OF-Scraper and the Python it needs, so you don't install Python your
 uv tool install "ofscraper-community[ffmpeg]"
 ```
 
-The `[ffmpeg]` part adds an `ffmpeg`, which protected videos need. If you then get `ofscraper` not found, run `uv tool update-shell`, then open a new terminal. Other ways to install are on the [Install](../installation/README.md) page.
+The `[ffmpeg]` part includes FFmpeg, which is needed for protected videos. If you then get `ofscraper` not found, run `uv tool update-shell`, then open a new terminal. Other ways to install are on the [Install](../installation/README.md) page.
 
 ## 3. Run it once
 
@@ -24,7 +24,7 @@ The `[ffmpeg]` part adds an `ffmpeg`, which protected videos need. If you then g
 ofscraper
 ```
 
-The first run creates your config folder, `.config/ofscraper` in your home folder ([Config Location](config-options/config-location.md)), and opens a menu. Close it for now with `Ctrl+C`.
+This creates your config folder, `.config/ofscraper` in your home folder ([Config Location](config-options/config-location.md)), and opens the menu. Press `Ctrl+C` to close it—you'll finish setting up your login next.
 
 ## 4. Set up your login
 
@@ -40,7 +40,7 @@ Protected (DRM) videos need two key files. Follow [CDM Setup](../cdm-options/REA
 ofscraper doctor --online
 ```
 
-Each line says PASS, WARN, FAIL or SKIP. Fix any FAIL before going on: the line says what's wrong. See [Start here: `ofscraper doctor`](../faq/README.md#start-here-ofscraper-doctor).
+Each line says PASS, WARN, FAIL or SKIP. Fix any FAIL before going on (the line says what's wrong). `WARN` or `SKIP` is fine for now—for example, CDM will show as skipped if you skipped step 5. See [Start here: `ofscraper doctor`](../faq/README.md#start-here-ofscraper-doctor).
 
 ## 7. Download
 

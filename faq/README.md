@@ -8,7 +8,7 @@ Before anything else, run:
 ofscraper doctor --online
 ```
 
-It checks your setup in a few seconds and says what to fix: which install is running (and whether `ofscraper` on your PATH is a different one), `config.json`, your auth file and login, FFmpeg, the DRM key files, the save and temp folders, free space, the database, and your OnlyFans subscription count. Each line is `PASS`, `WARN`, `FAIL` or `SKIP`.
+It checks your install, `config.json`, login, FFmpeg, DRM key files, folders, free space, database, and subscriptions in a few seconds, and prints `PASS`, `WARN`, `FAIL`, or `SKIP` for each one.
 
 * `ofscraper doctor` without `--online` doesn't connect or change anything. Use it if you can't log in yet.
 * `--online` also logs in and starts the scraper as a run does, so it can update `config.json` and create folders, just like a normal run.
