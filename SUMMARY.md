@@ -52,6 +52,7 @@
     * [Redownload Deleted Downloads](using-the-scraper/recipes/redownload-deleted-downloads.md)
     * [Recover Filename Collisions](using-the-scraper/recipes/recover-filename-collisions.md)
     * [Organize Downloads in Stash](using-the-scraper/recipes/stash.md)
+    * [Jellyfin, Kodi and Emby](using-the-scraper/recipes/jellyfin-kodi-emby.md)
     * [Move a Creator's Files](using-the-scraper/recipes/move-creator-files.md)
     * [Scripts](using-the-scraper/recipes/scripts.md)
 * [Content Check Modes](content-check-modes/README.md)
