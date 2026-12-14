@@ -1,0 +1,110 @@
+---
+description: Watch and record OnlyFans and Fansly livestreams from the terminal or the Live TUI dashboard
+---
+
+# Livestreams & Live TUI
+
+OF-Scraper can record livestreams on both **OnlyFans** and **Fansly**. You can run it headlessly from the command line, or open the interactive **Live TUI** dashboard to watch and control recordings in real time.
+
+## Live TUI (`live_tui`)
+
+`ofscraper live_tui` opens a live dashboard that monitors who is online and records streams as they start. It polls continuously by default.
+
+```sh
+# Watch all followed/subscribed creators (OnlyFans)
+ofscraper live_tui
+
+# Watch on Fansly
+ofscraper --site fansly live_tui
+
+# Watch specific creators only
+ofscraper live_tui -u alice,bob
+
+# Check once, record anyone live right now, then exit
+ofscraper live_tui --once
+```
+
+`live_tui` needs a normal interactive terminal (it cannot be combined with `--no-rich` or `--no-live`).
+
+### What you see in the dashboard
+
+* **Filters (`f`):** Cycles between **Online** (default — active streams, plus any failed streams), **Recording** (only streams currently being recorded), and **All** (every monitored creator, including offline creators and names that couldn't be looked up).
+* **Search (`/`):** Filter the table by creator name or exact account ID. Press `Esc` to clear the search bar.
+* **Missing & backed-off rows:** If a creator you added with `-u` or `u` can't be found, they show up under the **All** filter as `MISSING` (and `BACKOFF` after 3 misses). You can remove a typo row with `d` or by clicking `[Remove]`, or re-add a backed-off name with `u` to retry it right away.
+* **Custom save paths:** By default, recordings save under `{sitename}/{model_username}/Livestreams/{model_username}_{date}_live`. You can change this with [`live_options` and `type_options`](../getting-started/config-options/file-output-options/README.md#custom-paths-for-livestreams-and-content-types).
+
+### Live TUI keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| `p` | Poll now |
+| `Space` | Pause or resume automatic polling |
+| `w` | Toggle watching all followed/subscribed creators |
+| `u` | Add a creator to watch (by username or account ID) |
+| `d` | Remove the highlighted creator from the table |
+| `a` | Start recording all online streams (up to the slot limit) |
+| `s` / `r` | Stop / resume recording the highlighted creator |
+| `Shift+S` | Stop all active recordings |
+| `+` / `-` | Increase or decrease the max simultaneous recordings |
+| `c` | Toggle Fansly live chat capture (saved as `.jsonl`) |
+| `o` | Open the highlighted creator's recording folder |
+| `f` | Cycle filter (**Online** / **Recording** / **All**) |
+| `/` | Search creators by name or account ID (`Esc` to close) |
+| `x` | Clear ended rows from the table |
+| `q` | Quit gracefully (lets active recordings finish closing cleanly) |
+| `Ctrl+X` | Stop recordings and quit immediately |
+
+## Headless livestream commands
+
+You can also record livestreams without the TUI from the main `ofscraper` command:
+
+| Option | What it does |
+|---|---|
+| `--live` | Record anyone in your selection who is live right now, then continue |
+| `--live-watch` | Keep polling and recording streams (runs alongside `--daemon` if both are set) |
+| `--live-interval` | Seconds between polls in `--live-watch` / `live_tui` (minimum `10`, default `60`) |
+| `--live-jitter` | Random extra seconds added to each poll interval (default `10`; `0` disables jitter) |
+| `--live-max` | Max livestreams recorded at the same time (minimum `1`, default `2`) |
+| `--live-chat` | Also save Fansly livestream chat to a `.jsonl` file (off by default) |
+| `--refresh-users` | Re-fetch your creator list during long watch sessions |
+
+On Fansly, recordings save as MP4 with a `.json` metadata file beside them; if a stream drops, it resumes in a new part. Stopping a run (`Ctrl+C` or `q`) asks ffmpeg to finish closing the file cleanly before exiting.
+
+## How polling and creator lookup work
+
+* **Creator list is resolved once per watch session** (unless `--refresh-users` is set), instead of re-fetching your full subscription list on every poll.
+* **Missing names back off automatically:** If a creator name can't be found, OF-Scraper retries it 3 times, then backs off to checking once every 10th poll.
+* **Individual vs. list checks (OnlyFans):** Up to `OFSC_LIVE_INDIVIDUAL_MAX` (default `10`) creators given with `-u` or `--user-list` are checked one by one. Above that limit, each poll reads the subscription list once instead and checks any unsubscribed `-u` creators in turns.
+* **Fansly lists:** `--user-list` and `--black-list` only apply to OnlyFans. On Fansly, OF-Scraper logs a warning and still records those creators.
+
+## Livestream environment variables
+
+You can tune polling concurrency, timeouts, jitter, and retries with environment variables. Both the `OFSC_` prefix and the bare key name are accepted (see [Environment defaults](../reference/env.md) for the full list):
+
+| Variable (`OFSC_*` / Bare) | Default | Minimum | What it controls |
+|---|---|---|---|
+| `OFSC_LIVE_CHECK_CONCURRENCY` / `LIVE_CHECK_CONCURRENCY` | `5` | `1` | Max creator status checks run at the same time |
+| `OFSC_LIVE_CHECK_TIMEOUT` / `LIVE_CHECK_TIMEOUT` | `15` | `1` | Timeout (seconds) for a single status check while recording |
+| `OFSC_LIVE_INDIVIDUAL_MAX` / `LIVE_INDIVIDUAL_MAX` | `10` | `0` | Max OnlyFans `-u` creators checked one by one before switching to a subscription-list poll |
+| `OFSC_LIVE_JITTER` / `LIVE_JITTER` | `10` | `0` | Max random jitter (seconds) added to the poll interval (`--live-jitter` overrides this for one run) |
+| `OFSC_LIVE_MAX_FAILURES` / `LIVE_MAX_FAILURES` | `3` | `1` | Consecutive failed recovery attempts before stopping a Fansly recording |
+
+### Setting these values
+
+You can pass them in your shell for one run:
+
+```sh
+OFSC_LIVE_CHECK_CONCURRENCY=3 OFSC_LIVE_JITTER=5 ofscraper live_tui
+```
+
+Or put them in a `.env` file and point `advanced_options.env_files` in `config.json` (or `--env-files`) at it:
+
+```env
+OFSC_LIVE_CHECK_CONCURRENCY=3
+OFSC_LIVE_CHECK_TIMEOUT=20
+OFSC_LIVE_JITTER=5
+```
+
+```sh
+ofscraper live_tui --env-files /path/to/live.env
+```

@@ -67,6 +67,15 @@ The file's name segment in the saved path. It can also use `{ext}`, the file ext
 
 ***
 
+## Site folders (`{sitename}` and `site.json`)
+
+Which site a run uses (OnlyFans or Fansly) is stored per profile in `<configpath>/<profile>/site.json` (or passed with `--site` / picked in the menu), not in `config.json`.
+
+* `{sitename}` (alias for `{site_name}`) resolves to `Onlyfans` or `Fansly` based on the active site.
+* **You don't have to include `{sitename}` in your templates.** If you leave it out, Fansly runs automatically add a `Fansly` subfolder under `save_location` so OnlyFans and Fansly files stay separate.
+* **No double folders:** If you *do* include `{sitename}` in `dir_format` or `file_format`, the automatic `Fansly` prefix is skipped so you don't end up with `Fansly/Fansly`.
+* **Avoid `{save_location}/{sitename}`:** `{save_location}` and `{root}` already include `/Fansly` on Fansly runs. Put `{sitename}/...` directly in `dir_format` or `file_format` (which are already relative to `save_location`).
+
 ## Text Placeholders
 
 Text files are based on posts and have access to the same placeholders as other media, **except**:

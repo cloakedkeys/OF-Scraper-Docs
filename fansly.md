@@ -30,7 +30,7 @@ HLS stream videos are fetched several segments at a time, then joined by ffmpeg 
 * **A stopped stream download resumes.** Fetched segments are kept in a hidden `.<part name>.segments` folder beside the part file, and the next run fetches only the missing ones. If the stream or quality changed, it starts over. With `--no-auto-resume` or `auto_resume: false`, nothing is kept.
 * Plain HLS, AES-128 encrypted HLS, HLS byte ranges and unprotected static DASH use this downloader. Live HLS, other encryption methods, and protected, live or multi-period DASH go to ffmpeg alone and don't resume.
 
-Fansly media are saved under `<save_location>/Fansly`, and each creator's `user_data.db` for Fansly is kept apart from the OnlyFans one.
+Fansly media are saved under `<save_location>/Fansly` by default (unless your template already uses `{sitename}` — see [Site folders (`{sitename}` and `site.json`)](getting-started/config-options/file-output-options/customizing-save-path.md#site-folders-sitename-and-sitejson)), and each creator's `user_data.db` for Fansly is kept apart from the OnlyFans one.
 
 ***
 
@@ -98,7 +98,7 @@ Fansly credentials are kept in `fansly_auth.json` in the profile folder, not in 
 
 ## Livestreams
 
-These options only apply to Fansly profiles and do nothing on OnlyFans. They're accepted by the main program (no subcommand).
+Livestream recording works on both Fansly and OnlyFans (headlessly or with the `ofscraper live_tui` dashboard). See [Livestreams & Live TUI](using-the-scraper/livestreams.md) for the full guide, keyboard shortcuts, and `OFSC_LIVE_*` environment variables.
 
 | Option | What it does |
 | --- | --- |
