@@ -12,9 +12,13 @@
 
 ## Tabs
 
-* **DataTable:** every media item, a page at a time.
+* **MediaTable:** every media item, a page at a time.
+* **PostTable:** one row per post, with total/new counts, durations, and per-item pricing. Press `f` on any post to view its media in MediaTable.
 * **Cart:** what you've picked. The **Download Text** and **Text Only (Skip Media)** boxes apply to the next send.
 * **Console:** the log, including download progress.
+* **Columns (`v`):** show or hide columns on MediaTable/Cart and PostTable, or save your layout as the default.
+
+See [PostTable & Column Selector](../post-table-and-columns.md) for details on PostTable, the `v` column selector, `f` post inspection, and Post Filters (`Ctrl+S`).
 
 ***
 

@@ -64,6 +64,39 @@ If you need additional help, open an issue in the repository.
 
 ***
 
+## Custom paths for livestreams and content types
+
+By default, `live_options` and `type_options` in `config.json` are empty and everything uses `file_options` (livestreams use built-in defaults of `dir_format: "{sitename}/{model_username}/Livestreams"` and `file_format: "{model_username}_{date}_live"`).
+
+You can override `save_location`, `dir_format`, or `file_format` for livestreams (`live_options`) or for specific areas/media types (`type_options`). OF-Scraper checks settings in this order:
+
+1. `type_options.<type>` (areas like `livestreams`, `messages`, `stories`, `timeline`, `archived`, or media types like `videos`, `images`, `audios`, `text`)
+2. `live_options` (for livestreams)
+3. `file_options`
+
+You only need to include the fields you want to override—anything left out inherits from the next level down:
+
+```json
+"live_options": {
+    "save_location": "/mnt/streams",
+    "dir_format": "{sitename}/{model_username}/Livestreams",
+    "file_format": "{model_username}_{date}_live"
+},
+"type_options": {
+    "livestreams": {
+        "save_location": "/mnt/fast_nvme/live"
+    },
+    "messages": {
+        "dir_format": "{model_username}/DMs/{mediatype}/"
+    },
+    "videos": {
+        "save_location": "/mnt/bulk_media/videos"
+    }
+}
+```
+
+***
+
 ## Other Related Options
 
 These options also affect the final file name.
