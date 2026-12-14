@@ -40,7 +40,7 @@ After each creator's downloads, every downloaded video of theirs that has no `.n
 
 ## Setting up your media app
 
-Add your download folder (`save_location`) as a library, and check that **Nfo** is turned on as a metadata reader in the library's settings (Jellyfin and Emby). Kodi reads `.nfo` files by default.
+Add your download folder (`save_location`) as a **Movies** library (the `.nfo` files use `<movie>` tags), make sure **Nfo** is enabled as a metadata reader in the library's settings (Jellyfin and Emby), and run a library scan to pick up the new `.nfo` files. Kodi reads `.nfo` files by default.
 
 ## Older versions
 
@@ -51,7 +51,7 @@ Add your download folder (`save_location`) as a library, and check that **Nfo** 
 Set this script as `after_action_script` (see [Using a script](scripts.md#using-a-script)). After each creator's downloads, it writes the same `.nfo` files as `--nfo`, with two differences:
 
 * It only covers the videos each run downloads, not ones you already had.
-* With `--text`, a video whose post isn't among the posts whose text is saved gets the file name as its title.
+* If `--text` didn't save a video's post text, the script falls back to the file name as the title.
 
 ```python
 # Writes an .nfo file next to each downloaded video, so Jellyfin, Kodi and

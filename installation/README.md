@@ -81,11 +81,14 @@ pip install git+https://github.com/cloakedkeys/OF-Scraper-Community
 Errors such as `No module named ...` or `cannot import name ...` after an update usually mean two installs are mixed up: often an old one in another Python version that the `ofscraper` command still starts. Don't copy files from GitHub into the install folder; reinstall instead:
 
 1. Back up your config folder, as above.
-2. Uninstall every copy: `pip uninstall ofscraper-community ofscraper` (repeat until pip says they're not installed), and `uv tool uninstall ofscraper-community` or `pipx uninstall ofscraper-community` if you used those.
-3. With several Pythons, uninstall from each one. On Windows, `py --list` lists them, and `py -3.11 -m pip uninstall ofscraper-community ofscraper` uninstalls from Python 3.11.
-4. Check that no `ofscraper` folder is left in any Python's `site-packages` folder, and delete one that is.
-5. Install again with one method from above.
-6. Run `ofscraper doctor` and check the `install` and `ofscraper on PATH` lines. On Windows you can also run a chosen Python's install directly: `py -3.13 -m ofscraper doctor`.
+2. Uninstall every copy you have:
+   * pip: `pip uninstall ofscraper-community ofscraper` (repeat until pip says neither is installed)
+   * uv: `uv tool uninstall ofscraper-community`
+   * pipx: `pipx uninstall ofscraper-community`
+3. If you have multiple Python versions, uninstall from each one. On Windows, `py --list` shows them, and `py -3.11 -m pip uninstall ofscraper-community ofscraper` uninstalls from Python 3.11.
+4. If you used `pip`, check your Python `site-packages` folder and delete any leftover `ofscraper` folder.
+5. Reinstall using one method from above.
+6. Run `ofscraper doctor` and check the `install` and `ofscraper on PATH` lines. On Windows you can also run a specific Python's install directly: `py -3.13 -m ofscraper doctor`.
 
 ## Install via Docker
 
