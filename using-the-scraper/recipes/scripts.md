@@ -41,15 +41,9 @@ print(pathlib.Path(data["dir"], file))
 
 ### Keep `:` `?` and other characters as look-alikes
 
-Windows file names can't hold `< > : " / \ | ? *`, so OF-Scraper removes them by default: a caption like `Q&A: what?` becomes `Q&A what`.
+> ℹ️ **On 3.19.0 and newer, you don't need this script.** Set [`forbidden_characters`](../../getting-started/config-options/file-output-options/README.md#forbidden_characters) to `replace` in `config.json` (or in the config menu) instead. Only use this script on 3.18.2 or older.
 
-> ℹ️ In the next release after 3.18.2, you don't need a script for this—set `file_options.forbidden_characters` to `"replace"` in `config.json` (or in the config menu) to replace those characters with look-alikes automatically (`Q&A： what？`).
-
-<details>
-
-<summary>Older versions (3.18.2 and earlier): naming script</summary>
-
-This script names each file from its caption, with a look-alike in place of each forbidden character, so it becomes `Q&A： what？ 3000.jpg` (the caption, then the media ID). The name the script is sent has those characters removed already, so it builds the name from the post's caption again. A post without a caption keeps its normal name.
+Windows doesn't allow `< > : " / \ | ? *` in file names, so OF-Scraper normally drops them (`Q&A: what?` → `Q&A what`). This script names each file from its caption and media ID using look-alike symbols instead (for example, `Q&A： what？ 3000.jpg`). Posts without a caption keep their normal name.
 
 ```python
 # Names files from the post's caption, with a look-alike in place of each
@@ -79,12 +73,10 @@ print(pathlib.Path(data["dir"], name))
 
 To change the name's layout, edit the `name = ...` line. To keep more or less of the caption, change `MAX_TEXT`.
 
-</details>
-
 ## After Action Scripts
 
 An after-action script runs once for each creator, after their downloads finish. Set it with `after_action_script`.
 
 ### Write .nfo files for Jellyfin, Kodi and Emby
 
-Use the `--nfo` option. For 3.18.2 or older, an after-action script that does the same is on the [Jellyfin, Kodi and Emby](jellyfin-kodi-emby.md#older-versions) page.
+Use the `--nfo` option (or set `download_options.nfo` to `true` in `config.json`). For 3.18.2 or older, an after-action script that does the same is on the [Jellyfin, Kodi and Emby](jellyfin-kodi-emby.md#older-versions) page.

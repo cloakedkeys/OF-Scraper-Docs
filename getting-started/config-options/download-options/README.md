@@ -29,6 +29,18 @@ Checked:
 
 Default `false`. When `true`, ordinary video and audio downloads and Fansly streams are checked with `ffprobe` against the expected duration, and any truncated file is deleted and reported as failed. Requires `ffprobe`.
 
+### photo\_preview\_fallback
+
+> ℹ️ **Since 3.19.0.**
+
+Default `true`. When OnlyFans sends an empty full-size photo and there is no working duplicate copy in the same post, downloads the smaller preview image instead (saved with `_preview` in the filename). Set to `false` to leave those photos failed. Can also be set with `OFSC_PHOTO_PREVIEW_FALLBACK`.
+
+### nfo
+
+> ℹ️ **Since 3.19.0.**
+
+Default `false`. When `true`, writes an `.nfo` file (caption, date, creator) next to every downloaded video on every run, for Jellyfin, Kodi, and Emby—the same as passing `--nfo`. See [Jellyfin, Kodi and Emby](../../../using-the-scraper/recipes/jellyfin-kodi-emby.md). Can also be set with `OFSC_NFO`.
+
 ***
 
 ## Media Filtering Options

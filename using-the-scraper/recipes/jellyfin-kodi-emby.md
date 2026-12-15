@@ -8,12 +8,20 @@ Media server apps such as Jellyfin, Kodi and Emby show a folder of downloads as 
 
 ## Writing .nfo files with `--nfo`
 
-> ℹ️ `--nfo` is new in the next release after 3.18.2. On 3.18.2 or older, use the [script below](#older-versions).
+> ℹ️ **Since 3.19.0.** On 3.18.2 or older, use the [script below](#older-versions).
 
 Add `--nfo` to a run:
 
 ```sh
 ofscraper --nfo
+```
+
+To turn it on for every run without passing `--nfo`, set `download_options.nfo` to `true` in `config.json` (or enable it in the config menu):
+
+```json
+"download_options": {
+    "nfo": true
+}
 ```
 
 After each creator's downloads, every downloaded video of theirs that has no `.nfo` gets one. Each file holds:

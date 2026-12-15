@@ -4,7 +4,7 @@ description: What this fork changes compared with upstream OF-Scraper
 
 # Fork Changes
 
-These docs cover **cloakedkeys/OF-Scraper-Community**. Its releases start at **3.15.0**, and this page lists what changed from 3.14.7 through **3.18.0**. Upstream [datawhores/OF-Scraper](https://github.com/datawhores/OF-Scraper) now takes these changes too.
+These docs cover **cloakedkeys/OF-Scraper-Community**. Its releases start at **3.15.0**, and this page lists what changed from 3.14.7 through **3.19.0**. Upstream [datawhores/OF-Scraper](https://github.com/datawhores/OF-Scraper) now takes these changes too.
 
 > ℹ️ **`ofscraper` 3.14.7 and older on PyPI have none of the changes below.** Install `ofscraper-community`, or update `ofscraper`. See [Install](installation/).
 
@@ -35,6 +35,7 @@ These docs cover **cloakedkeys/OF-Scraper-Community**. Its releases start at **3
 * [Settings, scans and labels (3.17.0)](#settings-scans-and-labels-3.17.0)
 * [Fansly links, rate limits and Python (3.17.1)](#fansly-links-rate-limits-and-python-3.17.1)
 * [PostgreSQL, renames and safer logins (3.18.0)](#postgresql-renames-and-safer-logins-3.18.0)
+* [Targeted paid scans, `.nfo`, look-alike filenames, and auth fixes (3.19.0)](#targeted-paid-scans-nfo-look-alike-filenames-and-auth-fixes-3.19.0)
 * [Python](#python)
 * [Version check](#version-check)
 
@@ -225,6 +226,15 @@ See [Docker](installation/docker.md) for details.
 * **Your OnlyFans login** is only sent to OnlyFans' own media hosts, and cookies and your home folder are hidden in logs. ([#586](https://github.com/cloakedkeys/OF-Scraper-Community/pull/586), [#601](https://github.com/cloakedkeys/OF-Scraper-Community/pull/601))
 * **Config files** are read whatever their encoding, and options that did nothing now work: `-fi`, `OFSC_INCLUDE_LABELS_ALL`, `FILTER_SELF_MEDIA=False` and `remove_hash_match`. ([#694](https://github.com/cloakedkeys/OF-Scraper-Community/pull/694), [#685](https://github.com/cloakedkeys/OF-Scraper-Community/pull/685), [#682](https://github.com/cloakedkeys/OF-Scraper-Community/pull/682), [#630](https://github.com/cloakedkeys/OF-Scraper-Community/pull/630), [#619](https://github.com/cloakedkeys/OF-Scraper-Community/pull/619))
 * **Hooks for add-ons** such as the GUI patch. See [Hooks for add-ons](reference/hooks.md). ([#593](https://github.com/cloakedkeys/OF-Scraper-Community/pull/593), [#669](https://github.com/cloakedkeys/OF-Scraper-Community/pull/669))
+
+## Targeted paid scans, `.nfo`, look-alike filenames, and auth fixes (3.19.0)
+
+* **Targeted `--scrape-paid` and `--list-paid-creators` (OnlyFans):** `--scrape-paid --username` now fetches only those creators' purchases with typo suggestions, and `--list-paid-creators` prints every creator you've bought from and exits. ([#984](https://github.com/cloakedkeys/OF-Scraper-Community/pull/984), [#985](https://github.com/cloakedkeys/OF-Scraper-Community/pull/985))
+* **`.nfo` sidecar files (`--nfo` / `download_options.nfo`):** Writes `.nfo` files for Jellyfin, Kodi, and Emby next to downloaded videos (including existing library videos). See [Jellyfin, Kodi and Emby](using-the-scraper/recipes/jellyfin-kodi-emby.md). ([#968](https://github.com/cloakedkeys/OF-Scraper-Community/pull/968), [#977](https://github.com/cloakedkeys/OF-Scraper-Community/pull/977))
+* **Look-alike filenames (`file_options.forbidden_characters`):** Set to `"replace"` to swap Windows-forbidden characters for look-alikes instead of removing them. See [`forbidden_characters`](getting-started/config-options/file-output-options/README.md#forbidden_characters). ([#967](https://github.com/cloakedkeys/OF-Scraper-Community/pull/967))
+* **Empty duplicate photos & preview fallback:** Zero-byte duplicate copies count as skipped, and `download_options.photo_preview_fallback` (on by default) saves OnlyFans' smaller preview when no full-size copy exists. ([#946](https://github.com/cloakedkeys/OF-Scraper-Community/pull/946))
+* **Fansly manual URLs & Live TUI upgrades:** `ofscraper manual` supports Fansly post and message URLs, and Live TUI adds creator search (`/`), missing/backed-off lookup rows, and persistent removals/explicit targets. ([#924](https://github.com/cloakedkeys/OF-Scraper-Community/pull/924), [#926](https://github.com/cloakedkeys/OF-Scraper-Community/pull/926), [#979](https://github.com/cloakedkeys/OF-Scraper-Community/pull/979))
+* **Auth & prompt fixes:** Browser cookie refresh overwrites expired cookies cleanly, text prompts no longer submit on Space (keeping typed `User-Agent` values intact), and `"Wrong user."` explains why login failed. ([#943](https://github.com/cloakedkeys/OF-Scraper-Community/pull/943), [#949](https://github.com/cloakedkeys/OF-Scraper-Community/pull/949), [#978](https://github.com/cloakedkeys/OF-Scraper-Community/pull/978))
 
 ## Python
 
