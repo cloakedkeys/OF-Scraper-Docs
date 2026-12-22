@@ -247,7 +247,7 @@ ofscraper --action download --neg-filter X
 
 ### Downloading Purchases From Deleted Models
 
-`--scrape-paid` scrapes your entire paid page. It's meant for creators whose accounts are deleted. The regular scraper already covers content from creators with active accounts.
+`--scrape-paid` scrapes your entire paid page. It's meant for creators whose accounts are deleted. The regular scraper already covers content from creators with active accounts. If only your subscription expired, see [this answer](../../../../faq/missing-posts-and-models.md#my-subscription-expired-can-i-still-download-what-i-bought).
 
 Paid content is the only type of content that can be scraped for deleted creators.
 
