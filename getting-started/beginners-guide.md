@@ -28,7 +28,7 @@ This creates your config folder, `.config/ofscraper` in your home folder ([Confi
 
 ## 4. Set up your login
 
-Follow [Auth](auth.md). The [auto methods](auth.md#auto-methods) are the easiest.
+Follow [Auth](auth.md). [Logging in with your browser](auth.md#log-in-with-your-browser) is the easiest.
 
 ## 5. Set up DRM keys
 
