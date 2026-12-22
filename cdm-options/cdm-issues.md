@@ -1,10 +1,21 @@
 # Manual CDM issues
 
-Problems you may see when using your own CDM files (`--key-mode manual`).
+Problems you may see when getting or using your own CDM files (`--key-mode manual`).
+
+## Problems getting the key files
+
+These errors come from the tool that gets your key files, not from OF-Scraper.
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| `Insufficient functions hooked`, and `SDK API: 37` higher up | The emulator runs Android 17, which KeyDive doesn't support yet. | Make a new emulator with Android 12 or 13, as in [Before you start](README.md#before-you-start). |
+| `404 Client Error: Not Found` for `kaltura-device-info-release.apk` | The test app that `-a player` uses was removed from GitHub. | Run `keydive -kw -a web` instead. |
+| `keydive ... requires protobuf<6.0.0,>=5.29.5, but you have protobuf 3.19.0` | Another key tool replaced the `protobuf` version KeyDive needs. | Use only KeyDive, in [its own environment](README.md#before-you-start). |
+| `Descriptors cannot be created directly` when you run `dump_keys.py` | That older tool doesn't work with the `protobuf` version KeyDive needs. | Use KeyDive instead. You don't need both. |
 
 ## "Descriptors cannot not be created directly" (protobuf error)
 
-DRM videos fail, and the log shows:
+DRM videos fail in OF-Scraper, and its log shows:
 
 ```
 TypeError: Descriptors cannot not be created directly.

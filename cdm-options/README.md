@@ -6,6 +6,35 @@ To handle encrypted content, you need a CDM (Content Decryption Module). You'll 
 
 This method is recommended for its reliability and independence from third-party service outages or shutdowns.
 
+#### Before you start
+
+You don't need an Android phone. The emulator in [Android Studio](https://developer.android.com/studio) works on Windows, macOS and Linux. These choices avoid the most common problems:
+
+| Choice | Pick | Why |
+| --- | --- | --- |
+| Android version | **Android 12 or 13** (API 31 or 33) | KeyDive doesn't support Android 17 (API 37) yet, and Android Studio may offer the newest version first. |
+| System image | **Google APIs**, not **Google Play** | KeyDive needs root access, which Google Play images don't allow. |
+| Processor type | `arm64-v8a` on a Mac with an Apple chip (M1 or newer), `x86_64` on an Intel Mac and most PCs | An image for the other type is very slow or doesn't start. `frida-server` must be for the same type. |
+| Key tool | **Only KeyDive**, in its own Python environment | Older tools, such as `dumper` (`dump_keys.py`), need a different `protobuf` version, and installing one breaks the other. |
+
+To give KeyDive its own environment on macOS or Linux:
+
+```sh
+python3 -m venv keydive-env
+source keydive-env/bin/activate
+pip install keydive
+```
+
+On Windows, in Command Prompt (PowerShell blocks the activate script by default):
+
+```bat
+py -m venv keydive-env
+keydive-env\Scripts\activate.bat
+pip install keydive
+```
+
+If you open a new terminal later, run the activate line again before using `keydive`.
+
 #### Setup
 
 1. Follow the [KeyDive README](https://github.com/hyugogirubato/KeyDive/blob/main/README.md) to extract your two CDM files:
@@ -14,6 +43,8 @@ This method is recommended for its reliability and independence from third-party
 2. Save both files to an easily accessible location.
 
 > ⚠️ **Use `-a web`, not `-a player`.** KeyDive's README runs `keydive -kw -a player`, which installs the Kaltura DRM test app from GitHub. That repository has been removed, so the install fails with `404 Client Error: Not Found`. Run `keydive -kw -a web` instead: it uses web playback and doesn't need the Kaltura app. Guides that copy the old command (such as the wvg wiki's AVD guide) fail the same way.
+
+If KeyDive stops with an error, see [Problems getting the key files](cdm-issues.md#problems-getting-the-key-files).
 
 Once the paths are set (below), run `ofscraper doctor` to check that both files are found.
 
