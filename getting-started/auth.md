@@ -43,7 +43,11 @@ The easiest way: log in as you normally would, and OF-Scraper saves everything i
 
 The window uses a temporary profile that's deleted afterwards, so your normal browser isn't touched.
 
-It works with Chrome, Edge, Brave, Vivaldi, Chromium, Firefox and LibreWolf. It isn't offered in Docker or on a Linux machine without a screen: use one of the methods below there.
+**Saved passwords:** that window doesn't have your browser's saved passwords or extensions. Copy the password from your password manager and paste it. If you're already logged in to OnlyFans in Firefox, [Browser Extraction](#browser-extraction) can read that login instead, but you copy two values yourself.
+
+It works with Chrome, Edge, Brave, Vivaldi, Chromium, Firefox and LibreWolf, and with Safari on a Mac. Safari's window isn't the Safari app itself, so passkeys and **Sign in with Google** may not work in it.
+
+Logging in this way isn't offered in Docker or on a Linux machine without a screen: use one of the methods below there.
 
 ***
 
