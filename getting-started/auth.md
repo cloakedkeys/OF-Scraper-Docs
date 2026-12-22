@@ -39,7 +39,7 @@ The easiest way: log in as you normally would, and OF-Scraper saves everything i
 1. Run `ofscraper`. If it doesn't ask for your auth details, choose **Edit auth.json file** in the menu.
 2. Under **Open a browser window and log in there**, choose **Log In With Chrome**, or another browser from the list. Only the ones you have installed are shown.
 3. Log in to OnlyFans in the window that opens, and finish any age, ID or 2FA check.
-4. Once you see your feed, close the window.
+4. Once you see your feed, close the window. Then wait for OF-Scraper to go on, which can take up to 10 seconds.
 
 The window uses a temporary profile that's deleted afterwards, so your normal browser isn't touched.
 
