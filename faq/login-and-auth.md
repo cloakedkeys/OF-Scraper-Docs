@@ -34,6 +34,8 @@ OnlyFans download links are signed for the IP that fetched them. From 3.16.11, a
 
 ### Still getting 403s
 
+If only protected (DRM) videos fail, see also [Only protected videos fail](../cdm-options/cdm-issues.md#only-protected-videos-fail).
+
 If downloads keep failing with `link was rejected (403)` or `AccessDenied`:
 
 1. Run `ofscraper doctor --online`. If the login and subscriptions pass, your auth and setup are fine, and the 403s come from the network the requests go through.
