@@ -37,7 +37,7 @@ Older files with `auth_uid_` still work.
 The easiest way: log in as you normally would, and OF-Scraper saves everything it needs.
 
 1. Run `ofscraper`. If it doesn't ask for your auth details, choose **Edit auth.json file** in the menu.
-2. Under **Open a Browser Window**, choose **Log In With Chrome**, or another browser from the list. Only the ones you have installed are shown.
+2. Under **Open a browser window and log in there**, choose **Log In With Chrome**, or another browser from the list. Only the ones you have installed are shown.
 3. Log in to OnlyFans in the window that opens, and finish any age, ID or 2FA check.
 4. Once you see your feed, close the window. On a Mac, quit Firefox or LibreWolf completely.
 
