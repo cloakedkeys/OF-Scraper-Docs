@@ -170,6 +170,10 @@ services:
 
 ***
 
+### Recording livestreams all the time
+
+See [Keep the watcher running](../using-the-scraper/livestreams.md#keep-the-watcher-running-docker-or-linux).
+
 ### Interactive Use
 
 If your `docker-compose.yml` uses `command: ["/bin/bash", "-c", "sleep infinity"]`, start the container in detached mode with `docker compose up -d`, then run commands inside it:

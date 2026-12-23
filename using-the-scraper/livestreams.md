@@ -70,6 +70,48 @@ You can also record livestreams without the TUI from the main `ofscraper` comman
 
 On Fansly, recordings save as MP4 with a `.json` metadata file beside them; if a stream drops, it resumes in a new part. Stopping a run (`Ctrl+C` or `q`) asks ffmpeg to finish closing the file cleanly before exiting.
 
+## Keep the watcher running (Docker or Linux)
+
+`--live-watch` keeps running, so start it once and let Docker or systemd restart it. A cron job would start another copy each time. Log in first: with `--auth-fail` it quits instead of asking when the login doesn't work.
+
+**Docker Compose:** use this `command` in the service, and add the other lines:
+
+```yaml
+    command: ["ofscraper", "--live-watch", "--auth-fail", "--no-rich", "-p", "normal"]
+    restart: unless-stopped
+    stop_signal: SIGINT # up to 3.19.0, the watcher ignores Docker's usual stop signal
+    stop_grace_period: 1m # time to finish saving a recording
+```
+
+**Linux with systemd:** save this as `~/.config/systemd/user/ofscraper-watch.service`, with the path `which ofscraper` gives, then run the commands under it:
+
+```ini
+[Unit]
+Description=OF-Scraper watcher
+
+[Service]
+ExecStart=%h/.local/bin/ofscraper --live-watch --auth-fail --no-rich -p normal
+Restart=always
+RestartSec=60
+# a failed login needs you
+RestartPreventExitStatus=3
+KillSignal=SIGINT
+KillMode=mixed
+
+[Install]
+WantedBy=default.target
+```
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now ofscraper-watch
+loginctl enable-linger   # keeps it running after you log out
+```
+
+On 3.19.0 and older, recording OnlyFans streams also needs a browser, which the Docker image doesn't have. Use the `latest` image, which is built from the newest code. Fansly streams don't need one.
+
+Add `--daemon 180` with your usual options, such as `--action download -u ALL -o all`, for a full scrape every 3 hours beside it.
+
 ## How polling and creator lookup work
 
 * **Creator list is resolved once per watch session** (unless `--refresh-users` is set), instead of re-fetching your full subscription list on every poll.
