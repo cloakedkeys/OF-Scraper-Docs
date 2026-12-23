@@ -32,9 +32,28 @@ Older files with `auth_uid_` still work.
 
 ***
 
+## Log in with your browser
+
+The easiest way: log in as you normally would, and OF-Scraper saves everything it needs.
+
+1. Run `ofscraper`. If it doesn't ask for your auth details, choose **Edit auth.json file** in the menu.
+2. Under **Open a browser window and log in there**, choose **Log In With Chrome**, or another browser from the list. Only the ones you have installed are shown.
+3. Log in to OnlyFans in the window that opens, and finish any age, ID or 2FA check.
+4. Once you see your feed, close the window. Then wait for OF-Scraper to go on, which can take up to 10 seconds.
+
+The window uses a temporary profile that's deleted afterwards, so your normal browser isn't touched.
+
+**Saved passwords:** that window doesn't have your browser's saved passwords or extensions. Copy the password from your password manager and paste it. If you're already logged in to OnlyFans in Firefox, [Browser Extraction](#browser-extraction) can read that login instead, but you copy two values yourself.
+
+It works with Chrome, Edge, Brave, Vivaldi, Chromium, Firefox and LibreWolf, and with Safari on a Mac. Safari's window isn't the Safari app itself, so passkeys and **Sign in with Google** may not work in it.
+
+Logging in this way isn't offered in Docker or on a Linux machine without a screen: use one of the methods below there.
+
+***
+
 ## Auto methods
 
-You have two automatic options for fetching authentication info. If possible, use the cookie helper: it takes the least effort once set up.
+These two options also fetch the authentication info, with some more setup or copying. The cookie helper takes the least effort of the two once it's set up.
 
 ### M-rcus Cookie Helper
 
