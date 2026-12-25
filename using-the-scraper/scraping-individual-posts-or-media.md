@@ -38,6 +38,34 @@ Manual mode downloads again even if the file is already in the database.
 
 ***
 
+## Scraping a free message
+
+Free messages don't appear on your Purchased page, so there is no **Copy link to message** button for them. Instead, open the creator's messages in a table and pick the message you want:
+
+1. Open the creator's message table using either option:
+   * **From the menu:** run `ofscraper`, then choose **Perform Action(s)** → **Browse and pick media (check table)** → pick the creator → **Messages**.
+   * **From the command line** (replace `creator_name` with the creator's username):
+
+     ```sh
+     ofscraper msg_check --url creator_name
+     ```
+
+2. Find the message in the table, click its **Download Cart** cell to mark it as `[added]`, and click **`>> Send Downloads to OF-Scraper`** (see [Scraping Individual Media](#scraping-individual-media) below for screenshots).
+
+Don't see a very recent message? OF-Scraper saves the message list for a few days so it loads faster. Add `--force` to refresh it from OnlyFans:
+
+```sh
+ofscraper msg_check --url creator_name --force
+```
+
+**Optional (manual link):** If you already know the creator's numeric ID and the message ID, you can build the link yourself and pass it to manual mode:
+
+```sh
+ofscraper manual --url "https://onlyfans.com/my/chats/chat/CREATOR_ID/?firstId=MESSAGE_ID"
+```
+
+***
+
 ## Advanced
 
 Check `get_info` in `manual.py` to see the full range of URL formats accepted by manual mode.

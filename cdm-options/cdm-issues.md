@@ -2,6 +2,17 @@
 
 Problems you may see when using your own CDM files (`--key-mode manual`).
 
+## Only protected videos fail
+
+Photos and regular videos download fine, but protected (DRM) videos fail.
+
+1. **Check your key files:** Run `ofscraper doctor` and check the `key files` line. This confirms OF-Scraper can find and read both files (`private_key.pem` and `client_id.bin`), though it can't tell whether OnlyFans still accepts them.
+2. **Try playing the video in your browser:** Sign in to OnlyFans with the same account and play the video there. If it won't play in your browser either, the problem isn't your key files.
+3. **Check your connection or VPN:** If the log mentions `403` or `link was rejected`, follow [Still getting 403s](../faq/login-and-auth.md#still-getting-403s) first. VPNs are a common cause.
+4. **Make a fresh pair of key files:** If the video plays in your browser and everything else downloads normally, OnlyFans may have stopped accepting your current key files — even ones that worked for a long time can stop working. Follow [CDM Setup](README.md#manual) to create a new pair of key files, then test with one protected video.
+
+***
+
 ## "Descriptors cannot not be created directly" (protobuf error)
 
 DRM videos fail, and the log shows:
