@@ -8,16 +8,18 @@ This method is recommended for its reliability and independence from third-party
 
 #### Before you start
 
-You don't need an Android phone. The emulator in [Android Studio](https://developer.android.com/studio) works on Windows, macOS and Linux. These choices avoid the most common problems:
+You don't need a real Android phone. You can use the free virtual Android phone (emulator) built into [Android Studio](https://developer.android.com/studio) on Windows, macOS, or Linux. Pick these options when setting it up to avoid the most common problems:
 
-| Choice | Pick | Why |
+| Setting | What to pick | Why |
 | --- | --- | --- |
-| Android version | **Android 12 or 13** (API 31 or 33) | KeyDive doesn't support Android 17 (API 37) yet, and Android Studio may offer the newest version first. |
-| System image | **Google APIs**, not **Google Play** | KeyDive needs root access, which Google Play images don't allow. |
-| Processor type | `arm64-v8a` on a Mac with an Apple chip (M1 or newer), `x86_64` on an Intel Mac and most PCs | An image for the other type is very slow or doesn't start. `frida-server` must be for the same type. |
-| Key tool | **Only KeyDive**, in its own Python environment | Older tools, such as `dumper` (`dump_keys.py`), need a different `protobuf` version, and installing one breaks the other. |
+| Android version | **Android 12 or 13** (API 31 or 33) | Android Studio often suggests the newest version first, but KeyDive doesn't support Android 17 (API 37) yet. |
+| System image | **Google APIs** (not **Google Play**) | KeyDive needs extra system access (root) to read the keys, which Google Play images block. |
+| Processor type | `arm64-v8a` on Apple Silicon Macs (M1, M2, M3, M4…), or `x86_64` on Intel Macs and most PCs | Picking the wrong type makes the virtual phone very slow or fail to start. Download the matching `frida-server` file for the same type. |
+| Key tool | **Only KeyDive**, in its own Python folder (virtual environment) | Older tools like `dumper` (`dump_keys.py`) install conflicting helper packages (`protobuf`) that break KeyDive. |
 
-To give KeyDive its own environment on macOS or Linux:
+To install KeyDive cleanly in its own folder so it doesn't clash with anything else on your computer, run these three commands one at a time.
+
+**macOS or Linux (Terminal):**
 
 ```sh
 python3 -m venv keydive-env
@@ -25,7 +27,7 @@ source keydive-env/bin/activate
 pip install keydive
 ```
 
-On Windows, in Command Prompt (PowerShell blocks the activate script by default):
+**Windows (Command Prompt — search for `cmd` in the Start menu; PowerShell blocks the activation step by default):**
 
 ```bat
 py -m venv keydive-env
@@ -33,7 +35,7 @@ keydive-env\Scripts\activate.bat
 pip install keydive
 ```
 
-If you open a new terminal later, run the activate line again before using `keydive`.
+If you close your terminal and open a new one later, run the second line (`source keydive-env/bin/activate` on macOS/Linux, or `keydive-env\Scripts\activate.bat` on Windows) again before running `keydive`.
 
 #### Setup
 

@@ -53,9 +53,9 @@ Use the GPL non-shared release build from [BtbN FFmpeg-Builds](https://github.co
 
 ## CDM Issues
 
-**Do I need an Android phone for the key files?** No. An emulator on Windows, macOS or Linux works. Read [Before you start](../cdm-options/README.md#before-you-start) first: the newest Android version doesn't work yet.
+**Do I need a real Android phone to get the key files?** No — you can use the free virtual Android phone (emulator) in Android Studio on Windows, macOS, or Linux. Read [Before you start](../cdm-options/README.md#before-you-start) first so you pick a supported Android version (the newest version doesn't work yet).
 
-For errors, see [CDM issues](../cdm-options/cdm-issues.md).
+For error messages and troubleshooting, see [CDM issues](../cdm-options/cdm-issues.md).
 
 ***
 

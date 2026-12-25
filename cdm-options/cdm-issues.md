@@ -4,14 +4,16 @@ Problems you may see when getting or using your own CDM files (`--key-mode manua
 
 ## Problems getting the key files
 
-These errors come from the tool that gets your key files, not from OF-Scraper.
+These errors happen in KeyDive or other key-extraction tools while you are creating your key files — not inside OF-Scraper itself.
 
-| Message | What it means | What to do |
+| Error message | What it means | How to fix it |
 | --- | --- | --- |
-| `Insufficient functions hooked`, and `SDK API: 37` higher up | The emulator runs Android 17, which KeyDive doesn't support yet. | Make a new emulator with Android 12 or 13, as in [Before you start](README.md#before-you-start). |
-| `404 Client Error: Not Found` for `kaltura-device-info-release.apk` | The test app that `-a player` uses was removed from GitHub. | Run `keydive -kw -a web` instead. |
-| `keydive ... requires protobuf<6.0.0,>=5.29.5, but you have protobuf 3.19.0` | Another key tool replaced the `protobuf` version KeyDive needs. | Use only KeyDive, in [its own environment](README.md#before-you-start). |
-| `Descriptors cannot be created directly` when you run `dump_keys.py` | That older tool doesn't work with the `protobuf` version KeyDive needs. | Use KeyDive instead. You don't need both. |
+| `Insufficient functions hooked`, and `SDK API: 37` higher up | Your virtual phone is running Android 17, which KeyDive doesn't support yet. | Create a new virtual phone using Android 12 or 13 — see [Before you start](README.md#before-you-start). |
+| `404 Client Error: Not Found` for `kaltura-device-info-release.apk` | The `-a player` option tries to download a test app that is no longer on GitHub. | Run `keydive -kw -a web` instead. |
+| `keydive ... requires protobuf<6.0.0,>=5.29.5, but you have protobuf 3.19.0` | Another key tool installed a different version of `protobuf` than KeyDive needs. | Use only KeyDive, installed in [its own Python folder](README.md#before-you-start). |
+| `Descriptors cannot be created directly` when you run `dump_keys.py` | `dump_keys.py` is an older tool that clashes with the packages KeyDive uses. | Skip `dump_keys.py` and use KeyDive on its own — you only need one tool. |
+
+***
 
 ## "Descriptors cannot not be created directly" (protobuf error)
 
