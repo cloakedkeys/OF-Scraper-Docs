@@ -4,12 +4,12 @@ Problems you may see when using your own CDM files (`--key-mode manual`).
 
 ## Only protected videos fail
 
-Photos and other videos download, but protected (DRM) videos are counted as failed.
+Photos and regular videos download fine, but protected (DRM) videos fail.
 
-1. **Check the files:** run `ofscraper doctor` and look at the `key files` line. It checks that both files are there and can be loaded, but it can't tell whether OnlyFans still accepts them.
-2. **Check the video:** play it in your browser with the same account. If it doesn't play there either, the problem isn't your keys.
-3. **Check your connection:** if the log says `403` or `link was rejected`, follow [Still getting 403s](../faq/login-and-auth.md#still-getting-403s) first. A VPN is a common cause.
-4. **Replace the keys:** if the video plays in your browser and other downloads work, OnlyFans may be refusing your keys. Keys that worked for a long time can stop working. Make a new pair with the [CDM Setup](README.md#manual) steps, then try one protected video again.
+1. **Check your key files:** Run `ofscraper doctor` and check the `key files` line. This confirms OF-Scraper can find and read both files (`private_key.pem` and `client_id.bin`), though it can't tell whether OnlyFans still accepts them.
+2. **Try playing the video in your browser:** Sign in to OnlyFans with the same account and play the video there. If it won't play in your browser either, the problem isn't your key files.
+3. **Check your connection or VPN:** If the log mentions `403` or `link was rejected`, follow [Still getting 403s](../faq/login-and-auth.md#still-getting-403s) first. VPNs are a common cause.
+4. **Make a fresh pair of key files:** If the video plays in your browser and everything else downloads normally, OnlyFans may have stopped accepting your current key files — even ones that worked for a long time can stop working. Follow [CDM Setup](README.md#manual) to create a new pair of key files, then test with one protected video.
 
 ***
 
