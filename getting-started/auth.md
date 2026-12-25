@@ -34,26 +34,25 @@ Older files with `auth_uid_` still work.
 
 ## Log in with your browser
 
-The easiest way: log in as you normally would, and OF-Scraper saves everything it needs.
+This is the easiest method: sign in to OnlyFans like you normally do, and OF-Scraper saves your login details automatically.
 
-1. Run `ofscraper`. If it doesn't ask for your auth details, choose **Edit auth.json file** in the menu.
-2. Under **Open a browser window and log in there**, choose **Log In With Chrome**, or another browser from the list. Only the ones you have installed are shown.
-3. Log in to OnlyFans in the window that opens, and finish any age, ID or 2FA check.
-4. Once you see your feed, close the window. Then wait for OF-Scraper to go on, which can take up to 10 seconds.
+1. Run `ofscraper`. If it opens the main menu instead of asking you to log in, choose **Edit auth.json file**.
+2. Under **Open a browser window and log in there (easiest)**, pick a browser you have installed — for example, **Log In With Chrome**. *(OF-Scraper only lists browsers it finds on your computer.)*
+3. Sign in to OnlyFans in the browser window that opens, and complete any age check, ID check, or two-factor authentication (2FA).
+4. Once your OnlyFans feed loads, close the browser window. Wait up to 10 seconds for OF-Scraper to finish saving your login and continue.
 
-The window uses a temporary profile that's deleted afterwards, so your normal browser isn't touched.
+**Good to know:**
 
-**Saved passwords:** that window doesn't have your browser's saved passwords or extensions. Copy the password from your password manager and paste it. If you're already logged in to OnlyFans in Firefox, [Browser Extraction](#browser-extraction) can read that login instead, but you copy two values yourself.
-
-It works with Chrome, Edge, Brave, Vivaldi, Chromium, Firefox and LibreWolf, and with Safari on a Mac. Safari's window isn't the Safari app itself, so passkeys and **Sign in with Google** may not work in it.
-
-Logging in this way isn't offered in Docker or on a Linux machine without a screen: use one of the methods below there.
+* **Your normal browser isn't touched:** The login window uses a clean temporary profile that is deleted as soon as you're done.
+* **Saved passwords and extensions:** Because the window is temporary, it won't have your browser's saved passwords or extensions. Copy your password from your browser or password manager and paste it in. *(If you're already logged in to OnlyFans in Firefox and don't want to type your password, [Browser Extraction](#browser-extraction) can read that login instead, though you still copy two values yourself.)*
+* **Supported browsers:** Chrome, Edge, Brave, Vivaldi, Chromium, Firefox, and LibreWolf, plus Safari on macOS. *(The Safari window isn't the full Safari app, so passkeys and **Sign in with Google** may not work in it — use Chrome or Firefox if you sign in that way.)*
+* **Docker and headless Linux:** This option isn't available in Docker or on Linux machines without a desktop screen. Use one of the methods below instead.
 
 ***
 
 ## Auto methods
 
-These two options also fetch the authentication info, with some more setup or copying. The cookie helper takes the least effort of the two once it's set up.
+If you can't use browser login above, these two options also fetch your login details with a little extra setup or copying. The cookie helper takes the least effort once it's installed.
 
 ### M-rcus Cookie Helper
 
