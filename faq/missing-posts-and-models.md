@@ -39,6 +39,32 @@ Yes, if it was unlocked before.
 
 ***
 
+## My subscription expired: can I still download what I bought
+
+Yes. Posts and messages you paid for stay available even after your subscription ends.
+
+**Option 1 — Download from one creator (recommended):**
+
+Run this command (replace `creator_name` with the creator's username) to open a table of everything you bought from them and choose what to download:
+
+```sh
+ofscraper paid_check --username creator_name --force
+```
+
+`--force` tells OF-Scraper to fetch a fresh list from OnlyFans instead of showing an older saved list. See [Paid Check Mode](../content-check-modes/README.md#paid-check-mode) for how to pick items from the table.
+
+**Option 2 — If something is still missing (or the creator deleted their account):**
+
+First check the **Purchased** page on OnlyFans in your browser to make sure the item is still there. If it is, you can scan your whole Purchased page:
+
+```sh
+ofscraper --action download --scrape-paid
+```
+
+Note that `--scrape-paid` checks and downloads purchases from **every** creator on your Purchased page, not just one.
+
+***
+
 ## Scrape entire paid page or `--scrape-paid`: should I do it
 
 This depends on how much content you've purchased.
