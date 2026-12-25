@@ -72,45 +72,64 @@ On Fansly, recordings save as MP4 with a `.json` metadata file beside them; if a
 
 ## Keep the watcher running (Docker or Linux)
 
-`--live-watch` keeps running, so start it once and let Docker or systemd restart it. A cron job would start another copy each time. Log in first: with `--auth-fail` it quits instead of asking when the login doesn't work.
+`--live-watch` is designed to stay running in the background until you stop it. Start it once and let Docker or Linux (`systemd`) automatically restart it if it ever stops — don't schedule it with `cron`, because cron would start a new copy every time it runs.
 
-**Docker Compose:** use this `command` in the service, and add the other lines:
+Before setting this up, make sure you have already logged in once so your `auth.json` is saved. The commands below include `--auth-fail` (quit instead of waiting for interactive input if your login expires) and `--no-rich --output normal` (plain log output that works cleanly in background logs).
+
+### With Docker Compose
+
+In your `docker-compose.yml`, replace the `command:` line in your `ofscraper` service with the lines below, then run `docker compose up -d`:
 
 ```yaml
-    command: ["ofscraper", "--live-watch", "--auth-fail", "--no-rich", "-p", "normal"]
+    command: ["ofscraper", "--live-watch", "--auth-fail", "--no-rich", "--output", "normal"]
     restart: unless-stopped
-    stop_signal: SIGINT # up to 3.19.0, the watcher ignores Docker's usual stop signal
-    stop_grace_period: 1m # time to finish saving a recording
+    stop_signal: SIGINT # up to 3.19.0, the watcher ignores Docker's default stop signal
+    stop_grace_period: 1m # gives OF-Scraper up to 1 minute to finish saving a recording
 ```
 
-**Linux with systemd:** save this as `~/.config/systemd/user/ofscraper-watch.service`, with the path `which ofscraper` gives, then run the commands under it:
+> ℹ️ **OnlyFans livestreams in Docker:** Versions 3.19.0 and older need a browser to record OnlyFans streams, which the Docker image doesn't include. Use the `latest` image (built from the newest code) instead. Fansly streams don't need a browser.
 
-```ini
-[Unit]
-Description=OF-Scraper watcher
+### On Linux with systemd
 
-[Service]
-ExecStart=%h/.local/bin/ofscraper --live-watch --auth-fail --no-rich -p normal
-Restart=always
-RestartSec=60
-# a failed login needs you
-RestartPreventExitStatus=3
-KillSignal=SIGINT
-KillMode=mixed
+If you run OF-Scraper directly on Linux without Docker, you can run it as a background service that starts automatically and restarts if it crashes:
 
-[Install]
-WantedBy=default.target
-```
+1. Find where `ofscraper` is installed by running `which ofscraper` in your terminal.
+2. Create the user services folder if it doesn't exist yet:
 
-```sh
-systemctl --user daemon-reload
-systemctl --user enable --now ofscraper-watch
-loginctl enable-linger   # keeps it running after you log out
-```
+   ```sh
+   mkdir -p ~/.config/systemd/user
+   ```
 
-On 3.19.0 and older, recording OnlyFans streams also needs a browser, which the Docker image doesn't have. Use the `latest` image, which is built from the newest code. Fansly streams don't need one.
+3. Save the text below as `~/.config/systemd/user/ofscraper-watch.service`. If `which ofscraper` printed a different path than `~/.local/bin/ofscraper`, replace `%h/.local/bin/ofscraper` with that path (`%h` stands for your home folder):
 
-Add `--daemon 180` with your usual options, such as `--action download -u ALL -o all`, for a full scrape every 3 hours beside it.
+   ```ini
+   [Unit]
+   Description=OF-Scraper livestream watcher
+
+   [Service]
+   ExecStart=%h/.local/bin/ofscraper --live-watch --auth-fail --no-rich --output normal
+   Restart=always
+   RestartSec=60
+   # Exit code 3 means your login expired — stop restarting until you log in again
+   RestartPreventExitStatus=3
+   KillSignal=SIGINT
+   KillMode=mixed
+
+   [Install]
+   WantedBy=default.target
+   ```
+
+4. Enable and start the service:
+
+   ```sh
+   systemctl --user daemon-reload                 # load the new service file
+   systemctl --user enable --now ofscraper-watch  # start it now and on future logins
+   loginctl enable-linger                         # keep it running after you log out
+   ```
+
+### Also run regular scrapes on a schedule
+
+Want the same background service to run a regular download every 3 hours while watching for livestreams? Add `--daemon 180` along with your usual download options — for example, `--daemon 180 --action download --username ALL --posts all`.
 
 ## How polling and creator lookup work
 

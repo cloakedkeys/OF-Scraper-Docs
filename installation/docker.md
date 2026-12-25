@@ -170,9 +170,9 @@ services:
 
 ***
 
-### Recording livestreams all the time
+### Keeping the livestream watcher running
 
-See [Keep the watcher running](../using-the-scraper/livestreams.md#keep-the-watcher-running-docker-or-linux).
+To leave OF-Scraper running in the background so it automatically records livestreams whenever creators go live, see [Keep the watcher running](../using-the-scraper/livestreams.md#keep-the-watcher-running-docker-or-linux).
 
 ### Interactive Use
 
