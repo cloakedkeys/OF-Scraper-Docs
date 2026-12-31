@@ -83,17 +83,18 @@ If you need additional help, open an issue in the repository.
 
 ***
 
-## Livestream and per-type overrides (`live_options` & `type_options`)
+## Livestream, per-type, and per-creator overrides (`creator_options`, `type_options`, `live_options`)
 
-You can override `save_location`, `dir_format`, or `file_format` for livestream recordings or for specific content areas and media types without changing your default `file_options`.
+You can override `save_location`, `dir_format`, or `file_format` for individual creators, specific content areas/media types, or livestream recordings without changing your default `file_options`. You can edit these visually in **6. Settings & Auth** → **Paths & Per-Creator** (with a live path preview), or in `config.json`.
 
 ### Precedence order
 
 When OF-Scraper resolves a file's path, it checks these sections in order and uses the first non-empty value for each field:
 
-1. `type_options.<type>` (for a download: its area name, its `responsetype` key, then its media type; for a livestream: `livestreams` or `live`)
-2. `live_options` (livestream recordings only)
-3. `file_options` (or the built-in livestream defaults below)
+1. `creator_options.<username_or_id>` *(since 3.20.0 — matched by username or numeric account ID, case-insensitive; for livestream recordings, only `save_location` applies here so post placeholders don't affect stream names)*
+2. `type_options.<type>` (for a download: its area name, its `responsetype` key, then its media type; for a livestream: `livestreams` or `live`)
+3. `live_options` (livestream recordings only)
+4. `file_options` (or the built-in livestream defaults below)
 
 ### Built-in livestream defaults
 
@@ -104,27 +105,16 @@ When `live_options` (and `type_options.livestreams`) leave a field empty, livest
 
 ### Partial override inheritance
 
-Each entry in `type_options` or `live_options` only needs to set the fields you want to change (`save_location`, `dir_format`, or `file_format`). Any omitted or empty field inherits from the next level down.
+Each entry in `creator_options`, `type_options`, or `live_options` only needs to set the fields you want to change (`save_location`, `dir_format`, or `file_format`). Any omitted or empty field inherits from the next level down.
 
 Supported `type_options` keys include area/response types (`livestreams`, `live`, `messages`, `stories`, `highlights`, `timeline`, `posts`, `pinned`, `archived`, `streams`, `profile`) and media types (`videos`, `images`, `audios`, `text`).
 
-See [Example Configs](../example-configs.md#livestream-and-per-type-path-overrides) for a full JSON example and [config.json keys](../../../reference/config.md) for the complete key reference.
-
-***
-
-## Custom paths for livestreams and content types
-
-By default, `live_options` and `type_options` in `config.json` are empty and everything uses `file_options` (livestreams use built-in defaults of `dir_format: "{sitename}/{model_username}/Livestreams"` and `file_format: "{model_username}_{date}_live"`).
-
-You can override `save_location`, `dir_format`, or `file_format` for livestreams (`live_options`) or for specific areas/media types (`type_options`). OF-Scraper checks settings in this order:
-
-1. `type_options.<type>` (areas like `livestreams`, `messages`, `stories`, `timeline`, `archived`, or media types like `videos`, `images`, `audios`, `text`)
-2. `live_options` (for livestreams)
-3. `file_options`
-
-You only need to include the fields you want to override—anything left out inherits from the next level down:
-
 ```json
+"creator_options": {
+    "creator_one": {
+        "save_location": "/mnt/favorites"
+    }
+},
 "live_options": {
     "save_location": "/mnt/streams",
     "dir_format": "{sitename}/{model_username}/Livestreams",
@@ -142,6 +132,8 @@ You only need to include the fields you want to override—anything left out inh
     }
 }
 ```
+
+See [Example Configs](../example-configs.md#livestream-and-per-type-path-overrides) and [config.json keys](../../../reference/config.md) for the complete key reference.
 
 ***
 

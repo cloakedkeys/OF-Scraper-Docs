@@ -132,3 +132,31 @@ A new `config.json` is written from the built-in defaults. Environment variables
     }
 }
 ```
+
+## Livestream and per-type path overrides
+
+Add `creator_options`, `live_options`, and `type_options` inside `"config"` to route individual creators, livestreams, specific areas, or specific media types to different folders or naming templates. Any field you omit inherits from the next level down (`creator_options` -> `type_options` -> `live_options` -> `file_options`):
+
+```json
+"creator_options": {
+    "creator_one": {
+        "save_location": "/mnt/favorites"
+    }
+},
+"live_options": {
+    "save_location": "/mnt/streams",
+    "dir_format": "{sitename}/{model_username}/Livestreams",
+    "file_format": "{model_username}_{date}_live"
+},
+"type_options": {
+    "livestreams": {
+        "save_location": "/mnt/fast_nvme/live"
+    },
+    "messages": {
+        "dir_format": "{model_username}/DMs/{mediatype}/"
+    },
+    "videos": {
+        "save_location": "/mnt/bulk_media/videos"
+    }
+}
+```

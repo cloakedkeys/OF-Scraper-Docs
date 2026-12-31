@@ -16,6 +16,7 @@ Every key `config.json` holds, in the order the file is written (`ofscraper/util
 - [Quick reference](#quick-reference)
 - [Top level](#top-level)
 - [`file_options`](#file_options)
+- [`live_options`](#live_options)
 - [`download_options`](#download_options)
 - [`binary_options`](#binary_options)
 - [`cdm_options`](#cdm_options)
@@ -35,31 +36,44 @@ Every key `config.json` holds, in the order the file is written (`ofscraper/util
 | [`file_options.save_location`](#file_options.save_location) | **Default:** `"{home_directory}/Data/ofscraper"` · **Env:** [`SAVE_PATH_DEFAULT`](env.md#general-defaults) |
 | [`file_options.dir_format`](#file_options.dir_format) | **Default:** `"{model_username}/{responsetype}/{mediatype}/"` · **Env:** [`DIR_FORMAT_DEFAULT`](env.md#general-defaults) |
 | [`file_options.file_format`](#file_options.file_format) | **Default:** `"{filename}.{ext}"` · **Env:** [`FILE_FORMAT_DEFAULT`](env.md#general-defaults) |
-| [`file_options.textlength`](#file_options.textlength) | **Default:** `0` · **CLI:** `--textlength` · **Env:** [`TEXTLENGTH_DEFAULT`](env.md#general-defaults) |
+| [`file_options.textlength`](#file_options.textlength) | **Default:** `0` · **CLI:** `--text-length` · **Env:** [`TEXTLENGTH_DEFAULT`](env.md#general-defaults) |
 | [`file_options.space_replacer`](#file_options.space_replacer) | **Default:** `" "` · **CLI:** `--space-replacer` · **Env:** [`SPACE_REPLACER_DEFAULT`](env.md#general-defaults) |
 | [`file_options.date`](#file_options.date) | **Default:** `"MM-DD-YYYY"` · **Env:** [`DATE_DEFAULT`](env.md#general-defaults) |
 | [`file_options.text_type_default`](#file_options.text_type_default) | **Default:** `"letter"` · **CLI:** `--text-type` · **Env:** [`TEXT_TYPE_DEFAULT`](env.md#general-defaults) |
+| [`file_options.forbidden_characters`](#file_options.forbidden_characters) | **Default:** `"remove"` · **Env:** [`FORBIDDEN_CHARACTERS_DEFAULT`](env.md#general-defaults) |
 | [`file_options.truncation_default`](#file_options.truncation_default) | **Default:** `true` · **CLI:** `--original` · **Env:** [`TRUNCATION_DEFAULT`](env.md#general-defaults) |
 | [`file_options.filename_collision`](#file_options.filename_collision) | **Default:** `"media_id"` · **Env:** [`FILENAME_COLLISION_DEFAULT`](env.md#general-defaults) |
-| [`download_options.filter`](#download_options.filter) | **Default:** `["Images", "Audios", "Videos"]` · **CLI:** `--mediatype` · **Env:** [`FILTER_DEFAULT`](env.md#general-defaults) |
+| [`live_options.save_location`](#live_options.save_location) | **Default:** `""` |
+| [`live_options.dir_format`](#live_options.dir_format) | **Default:** `""` |
+| [`live_options.file_format`](#live_options.file_format) | **Default:** `""` |
+| [`live_options.download_new`](#live_options.download_new) | **Default:** `[]` |
+| [`live_options.mark_read`](#live_options.mark_read) | **Default:** `[]` |
+| [`type_options`](#type_options) | **Default:** `{}` |
+| [`creator_options`](#creator_options) | **Default:** `{}` |
+| [`presets`](#presets) | **Default:** `{}` |
+| [`download_options.filter`](#download_options.filter) | **Default:** `["Images", "Audios", "Videos"]` · **CLI:** `--media-type` · **Env:** [`FILTER_DEFAULT`](env.md#general-defaults) |
 | [`download_options.auto_resume`](#download_options.auto_resume) | **Default:** `true` · **CLI:** `--no-auto-resume` · **Env:** [`RESUME_DEFAULT`](env.md#general-defaults) |
 | [`download_options.system_free_min`](#download_options.system_free_min) | **Default:** `0` · **CLI:** `system_free_min` · **Env:** [`SYSTEM_FREEMIN_DEFAULT`](env.md#general-defaults) |
 | [`download_options.max_post_count`](#download_options.max_post_count) | **Default:** `0` · **CLI:** `--max-post-count` · **Env:** [`MAX_COUNT_DEFAULT`](env.md#general-defaults) |
 | [`download_options.verify_all_integrity`](#download_options.verify_all_integrity) | **Default:** `false` · **Env:** [`VERIFY_ALL_INTEGRITY`](env.md#downloads) |
+| [`download_options.photo_preview_fallback`](#download_options.photo_preview_fallback) | **Default:** `true` · **Env:** [`PHOTO_PREVIEW_FALLBACK`](env.md#downloads) |
+| [`download_options.nfo`](#download_options.nfo) | **Default:** `false` · **Env:** [`NFO`](env.md#downloads) |
 | [`binary_options.ffmpeg`](#binary_options.ffmpeg) | **Default:** `""` · **Env:** [`FFMPEG_DEFAULT`](env.md#general-defaults) |
 | [`cdm_options.private-key`](#cdm_options.private-key) | **Default:** `null` · **CLI:** `--private-key` |
 | [`cdm_options.client-id`](#cdm_options.client-id) | **Default:** `null` · **CLI:** `--client-id` |
 | [`cdm_options.key-mode-default`](#cdm_options.key-mode-default) | **Default:** `"manual"` · **CLI:** `--key-mode` · **Env:** [`KEY_DEFAULT`](env.md#general-defaults), [`KEY_OPTIONS`](env.md#general-defaults) |
-| [`performance_options.download_sems`](#performance_options.download_sems) | **Default:** `6` · **CLI:** `--downloadsem` · **Env:** [`DOWNLOAD_SEM_DEFAULT`](env.md#general-defaults) |
+| [`performance_options.download_sems`](#performance_options.download_sems) | **Default:** `6` · **CLI:** `--download-sem` · **Env:** [`DOWNLOAD_SEM_DEFAULT`](env.md#general-defaults) |
 | [`performance_options.download_limit`](#performance_options.download_limit) | **Default:** `0` · **CLI:** `--download-limit` · **Env:** [`DOWNLOAD_LIMIT_DEFAULT`](env.md#general-defaults) |
-| [`content_filter_options.block_ads`](#content_filter_options.block_ads) | **Default:** `false` · **Env:** [`BLOCKED_ADS_DEFAULT`](env.md#general-defaults) |
+| [`content_filter_options.block_ads`](#content_filter_options.block_ads) | **Default:** `false` · **CLI:** `--block-ads` · **Env:** [`BLOCKED_ADS_DEFAULT`](env.md#general-defaults) |
+| [`content_filter_options.block_sticker_ads`](#content_filter_options.block_sticker_ads) | **Default:** `false` |
+| [`content_filter_options.block_blurred_previews`](#content_filter_options.block_blurred_previews) | **Default:** `false` |
 | [`content_filter_options.file_size_max`](#content_filter_options.file_size_max) | **Default:** `0` · **CLI:** `--size-max` · **Env:** [`FILE_SIZE_MAX_DEFAULT`](env.md#general-defaults) |
 | [`content_filter_options.file_size_min`](#content_filter_options.file_size_min) | **Default:** `0` · **CLI:** `--size-min` · **Env:** [`FILE_SIZE_MIN_DEFAULT`](env.md#general-defaults) |
 | [`content_filter_options.length_max`](#content_filter_options.length_max) | **Default:** `0` · **CLI:** `--length-max` · **Env:** [`MAX_LENGTH_DEFAULT`](env.md#general-defaults) |
 | [`content_filter_options.length_min`](#content_filter_options.length_min) | **Default:** `0` · **CLI:** `--length-min` · **Env:** [`MIN_LENGTH_DEFAULT`](env.md#general-defaults) |
 | [`advanced_options.dynamic-mode-default`](#advanced_options.dynamic-mode-default) | **Default:** `"digital"` · **CLI:** `--dynamic-rules` · **Env:** [`DYNAMIC_OPTIONS_ALL`](env.md#dynamic-rules), [`DYNAMIC_RULE_DEFAULT`](env.md#dynamic-rules) |
 | [`advanced_options.skip_unavailable_content`](#advanced_options.skip_unavailable_content) | **Default:** `true` · **Env:** [`SKIP_UNAVAILABLE_DEFAULT`](env.md#output-and-file-handling) |
-| [`advanced_options.downloadbars`](#advanced_options.downloadbars) | **Default:** `false` · **CLI:** `--downloadbars` · **Env:** [`PROGRESS_DEFAULT`](env.md#general-defaults) |
+| [`advanced_options.downloadbars`](#advanced_options.downloadbars) | **Default:** `false` · **CLI:** `--download-bars` · **Env:** [`PROGRESS_DEFAULT`](env.md#general-defaults) |
 | [`advanced_options.cache-mode`](#advanced_options.cache-mode) | **Default:** `"sqlite"` · **Env:** [`CACHEDEFAULT`](env.md#general-defaults) |
 | [`advanced_options.rotate_logs`](#advanced_options.rotate_logs) | **Default:** `true` · **Env:** [`ROTATE_DEFAULT`](env.md#general-defaults) |
 | [`advanced_options.sanitize_text`](#advanced_options.sanitize_text) | **Default:** `false` · **Env:** [`SANITIZE_DB_DEFAULT`](env.md#general-defaults) |
@@ -67,14 +81,16 @@ Every key `config.json` holds, in the order the file is written (`ofscraper/util
 | [`advanced_options.remove_hash_match`](#advanced_options.remove_hash_match) | **Default:** `null` · **Env:** [`HASHED_DEFAULT`](env.md#general-defaults) |
 | [`advanced_options.infinite_loop_action_mode`](#advanced_options.infinite_loop_action_mode) | **Default:** `false` · **Env:** [`INFINITE_LOOP_DEFAULT`](env.md#general-defaults) |
 | [`advanced_options.incremental_downloads`](#advanced_options.incremental_downloads) | **Default:** `true` · **Env:** [`INCREMENTAL_DOWNLOADS_DEFAULT`](env.md#general-defaults) |
-| [`advanced_options.default_user_list`](#advanced_options.default_user_list) | **Default:** `"main"` · **CLI:** `--user_list` · **Env:** [`DEFAULT_USER_LIST`](env.md#general-defaults) |
-| [`advanced_options.default_black_list`](#advanced_options.default_black_list) | **Default:** `[]` · **CLI:** `--black_list` · **Env:** [`DEFAULT_BLACK_LIST`](env.md#general-defaults) |
+| [`advanced_options.start_in_scrape`](#advanced_options.start_in_scrape) | **Default:** `true` |
+| [`advanced_options.default_user_list`](#advanced_options.default_user_list) | **Default:** `"main"` · **CLI:** `--user-list` · **Env:** [`DEFAULT_USER_LIST`](env.md#general-defaults) |
+| [`advanced_options.default_black_list`](#advanced_options.default_black_list) | **Default:** `[]` · **CLI:** `--black-list` · **Env:** [`DEFAULT_BLACK_LIST`](env.md#general-defaults) |
 | [`advanced_options.logs_expire_time`](#advanced_options.logs_expire_time) | **Default:** `0` |
 | [`advanced_options.ssl_verify`](#advanced_options.ssl_verify) | **Default:** `"custom"` · **Env:** [`SSL_VALIDATION_DEFAULT`](env.md#general-defaults) |
 | [`advanced_options.env_files`](#advanced_options.env_files) | **Default:** `[]` |
 | [`advanced_options.database_url`](#advanced_options.database_url) | **Default:** see below |
 | [`script_options.after_action_script`](#script_options.after_action_script) | **Default:** `null` · **CLI:** `--after-action-script` · **Env:** [`AFTER_ACTION_SCRIPT_DEFAULT`](env.md#general-defaults) |
 | [`script_options.post_script`](#script_options.post_script) | **Default:** `null` · **CLI:** `--post-script` · **Env:** [`POST_SCRIPT_DEFAULT`](env.md#general-defaults) |
+| [`script_options.alert_script`](#script_options.alert_script) | **Default:** `null` · **Env:** [`ALERT_SCRIPT_DEFAULT`](env.md#general-defaults) |
 | [`script_options.naming_script`](#script_options.naming_script) | **Default:** `null` · **CLI:** `--naming-script` · **Env:** [`NAMING_SCRIPT_DEFAULT`](env.md#general-defaults) |
 | [`script_options.after_download_script`](#script_options.after_download_script) | **Default:** `null` · **CLI:** `--after-download-script` · **Env:** [`AFTER_DOWNLOAD_SCRIPT_DEFAULT`](env.md#general-defaults) |
 | [`script_options.skip_download_script`](#script_options.skip_download_script) | **Default:** `null` · **CLI:** `--skip-download-script` · **Env:** [`SKIP_DOWNLOAD_SCRIPT_DEFAULT`](env.md#general-defaults) |
@@ -100,13 +116,51 @@ The name of the profile folder in the config directory. The folder holds `auth.j
 
 **Default:** `"{configpath}/{profile}/.data/{model_id}"` · **Env default:** [`METADATA_DEFAULT`](env.md#general-defaults) · **Read by:** `get_metadata()` in `ofscraper/utils/config/data.py`
 
-The folder pattern for each creator's `user_data.db`. It uses placeholders such as `{configpath}`, `{profile}`, `{model_id}` and `{model_username}`. On Fansly runs a site subfolder is appended unless the pattern already contains a site-specific placeholder, so the two sites never share a database.
+The folder pattern for each creator's `user_data.db`. It uses placeholders such as `{configpath}`, `{profile}`, `{home_directory}`/`{home}`, `{model_id}` and `{model_username}`, and expands a leading `~`. On Fansly runs a site subfolder is appended unless the pattern already contains a site-specific placeholder, so the two sites never share a database.
 
 ### `discord`
 
 **Default:** `""` · **CLI override:** `--discord` · **Env default:** [`DISCORD_DEFAULT`](env.md#general-defaults) · **Read by:** `get_discord()` in `ofscraper/utils/config/data.py`
 
-The Discord webhook URL that log messages are posted to. Nothing is sent unless the run's Discord log level is raised with `-dc`/`--discord` set to `LOW` or `NORMAL`. The option defaults to `OFF`.
+The Discord webhook URL that log messages are posted to. Nothing is sent unless the run's Discord log level is raised with `-dc`/`--discord` set to `SUMMARY` (one summary message per run or daemon pass, no log lines), `LOW` or `NORMAL`. The option defaults to `OFF`.
+
+### `type_options`
+
+**Default:** `{}` · **Read by:** `get_type_options()` in `ofscraper/utils/config/data.py`
+
+Per-type folder and file name overrides at the top level of `config.json`. Each value is an object with any of `save_location`, `dir_format` and `file_format`.
+
+- **Keys:** A post area (`timeline`, `messages`, `archived`, `stories`, ...), a media type (`videos`, `images`, `audios`, `text`) or `livestreams`, matched without regard to case. `post` means `timeline` and `message` means `messages`; a folder name from `responsetype` matches every area saved under it (so `posts`, the timeline's default folder, also matches pinned posts, which `timeline` doesn't).
+- **Precedence:** Media files look up their area, then their `responsetype` folder name, then their media type — the first entry that sets a field wins. `--text` files look up their area, then `text`. Any omitted field falls back to `file_options` (for livestreams, `live_options`, then the built-in livestream pattern).
+- **Fansly & validation:** On Fansly a `Fansly` folder is added to an override `save_location` unless the templates use `{site_name}` (or `{sitename}`). Override `save_location` values support a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. Unknown placeholders, unrecognised keys, duplicate entries for the same type (last wins), and invalid entries/fields/values (removed) are logged at startup. `ofscraper doctor` checks each override save folder, and the free-space limit is checked on the disk each file is saved on.
+
+Example: `{"videos": {"save_location": "E:/videos"}, "text": {"file_format": "{post_id}.{ext}"}}`.
+
+### `creator_options`
+
+**Default:** `{}` · **Read by:** `get_creator_options()` in `ofscraper/utils/config/data.py`
+
+Folder and file name overrides for one creator, at the top level of `config.json`. Each value is an object with any of `save_location`, `dir_format` and `file_format`, the fields `type_options` takes.
+
+- **Keys:** The creator's username, matched without regard to case, or their account ID. The ID keeps working when they rename; an entry under it wins over one under the username. The file is shared by both sites, so a username entry applies to that name on OnlyFans and on Fansly.
+- **Precedence:** A creator's entry wins over `type_options`, which wins over `file_options`, field by field: a field the entry leaves out comes from the next one.
+- **Livestreams:** Only `save_location` applies to recordings, before the one in `type_options.livestreams` and `live_options`. Their folder and file names come from those two.
+- **Existing files:** Files already downloaded stay where they are. `ofscraper rename_to_format` moves them to the new names.
+- **Validation:** As for `type_options`: a `Fansly` folder is added to `save_location` on Fansly unless the templates use `{site_name}`, the same placeholders work in `save_location`, unknown placeholders are logged at startup, and the free-space limit and `ofscraper doctor` cover each folder.
+
+Example: `{"creator_username": {"dir_format": "{model_username}/{year}"}, "123456": {"save_location": "E:/other"}}`.
+
+### `presets`
+
+**Default:** `{}` · **Read by:** `get_presets()` in `ofscraper/utils/config/data.py`
+
+Named sets of command-line options, at the top level of `config.json`, for `ofscraper run NAME [OPTIONS]`. `ofscraper run --list` prints each preset as the options it gives.
+
+- **Keys:** An option's name in the args, or one of its long names without the leading dashes, with `_` or `-` between words (`block_ads` or `block-ads` for `--block-ads`, `mediatype` for `--mediatype`). A key that isn't an option stops the run with its name, and so does `config`: the preset is read from a `config.json`, so `--config` goes on the command line. `profile` can be set.
+- **Values:** `true` or `false` for a flag (`false` gives the `--no-...` side of a pair such as `--mass-only/--mass-skip`; a flag with no such side, such as `--nfo`, can't be turned off by a preset, so `config.json` decides and the run and `--list` warn), a list or a single value for a repeatable option, and one value for the rest. `null` leaves the option out.
+- **Precedence:** The preset's options are put on the command line, so they win over `config.json` settings and the environment. An option given after the preset name replaces the preset's value for it, also for a repeatable option. A range option and the pair it fills count as one, so giving either replaces the preset's values for both. `--set` is the exception: the preset's `set` values are kept and come first, so a `--set` of the same key given after the preset name wins, and that `--set` also replaces the preset's option for the same setting (such as `space_replacer` for `file_options.space_replacer`). The run then starts as usual, with the same checks of the options.
+
+Example: `{"daily": {"actions": ["download"], "posts": ["timeline", "messages"], "mediatype": ["videos", "images"], "block_ads": true}}` with `ofscraper run daily -u a_creator --dry-run`.
 
 ## `file_options`
 
@@ -114,13 +168,13 @@ The Discord webhook URL that log messages are posted to. Nothing is sent unless 
 
 **Default:** `"{home_directory}/Data/ofscraper"` · **Env default:** [`SAVE_PATH_DEFAULT`](env.md#general-defaults) · **Read by:** `get_save_location()` in `ofscraper/utils/paths/common.py`
 
-The root folder for downloads. `dir_format` is resolved under it. It is also the temp-file root when `temp_dir` is unset. Fansly runs save to a `Fansly` subfolder of it, unless `dir_format` or `file_format` uses `{site_name}` (or `{sitename}`): then each site's folder comes from the template, so `{site_name}/{model_username}/...` gives `<save location>/Onlyfans/...` and `<save location>/Fansly/...`. The database path and the `{save_location}` and `{root}` values keep the `Fansly` subfolder either way. Surrounding quotes from the Windows "Copy as path" command are stripped.
+The root folder for downloads. `dir_format` is resolved under it. It is also the temp-file root when `temp_dir` is unset. Fansly runs save to a `Fansly` subfolder of it, unless `dir_format` or `file_format` uses `{site_name}` (or `{sitename}`): then each site's folder comes from the template, so `{site_name}/{model_username}/...` gives `<save location>/Onlyfans/...` and `<save location>/Fansly/...`. The database path and the `{save_location}` and `{root}` values keep the `Fansly` subfolder either way. Surrounding quotes from the Windows "Copy as path" command are stripped. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}` and `{home_directory}`/`{home}` placeholders.
 
 ### `file_options.dir_format`
 
 **Default:** `"{model_username}/{responsetype}/{mediatype}/"` · **Env default:** [`DIR_FORMAT_DEFAULT`](env.md#general-defaults) · **Read by:** `get_dirformat()` in `ofscraper/utils/config/data.py`
 
-The folder pattern for each downloaded file, relative to `save_location`. It is built from placeholders such as `{model_username}`, `{responsetype}` and `{mediatype}`. It is ignored for a file when `naming_script` returns a path.
+The folder pattern for each downloaded file, relative to `save_location`. It is built from placeholders such as `{model_username}`, `{responsetype}` and `{mediatype}`. It is ignored for a file when `naming_script` returns a path. An unknown placeholder or a broken template here or in `file_format` is logged once at startup, naming the setting.
 
 ### `file_options.file_format`
 
@@ -130,15 +184,15 @@ The file name pattern for each download. It is built from placeholders such as `
 
 ### `file_options.textlength`
 
-**Default:** `0` · **CLI override:** `--textlength` · **Env default:** [`TEXTLENGTH_DEFAULT`](env.md#general-defaults) · **Read by:** `get_textlength()` in `ofscraper/utils/config/data.py`
+**Default:** `0` · **CLI override:** `--text-length` · **Env default:** [`TEXTLENGTH_DEFAULT`](env.md#general-defaults) · **Read by:** `get_textlength()` in `ofscraper/utils/config/data.py`
 
-The maximum length of post text used in names (the `{text}` placeholder and text-based file names). It is counted in letters or words, according to `text_type_default`. 0 means no limit. The `-tl`/`--textlength` option overrides it.
+The maximum length of post text used in names (the `{text}` placeholder and text-based file names). It is counted in letters or words, see `text_type_default`. The default unit is `letter`, so `30` means 30 characters, not 30 words. 0 means no limit. A debug line in the log says when `{text}` is cut, and in which unit. The `-tl`/`--text-length` option overrides it.
 
 ### `file_options.space_replacer`
 
 **Default:** `" "` · **CLI override:** `--space-replacer` · **Env default:** [`SPACE_REPLACER_DEFAULT`](env.md#general-defaults) · **Also reads:** `space-replacer` · **Read by:** `get_spacereplacer()` in `ofscraper/utils/config/data.py`
 
-The character that replaces spaces in post text used for file and folder names. In word mode it also serves as the word separator. An empty value falls back to a space. The `-sr`/`--space-replacer` option overrides it.
+The character that replaces spaces in post text used for file and folder names. In word mode it also serves as the word separator. It is used as literal text. An empty value falls back to a space, and so does a value that isn't a string (such as `123` or `true`) or has a character a file name can't hold (such as `/`, `\`, `:` or `?`), with a warning at startup. The `-sr`/`--space-replacer` option overrides it.
 
 ### `file_options.date`
 
@@ -146,11 +200,20 @@ The character that replaces spaces in post text used for file and folder names. 
 
 An arrow date-format string (for example `MM-DD-YYYY`). It formats the `{date}` placeholder in `dir_format`, `file_format` and naming-script payloads.
 
+- A `/` is removed from the formatted date, and on Windows so are other characters a name can't hold (such as `\`, `:` or `?`).
+- This also applies in `dir_format`, so `{date}` always fills one folder: a `/` in the date format no longer makes nested folders, and a config that used one (such as `YYYY/MM/DD`) gets one folder (`20240501`) with a startup warning. Use `{year}/{month}/{day}` in `dir_format` for nested date folders; a `/` typed in `dir_format` itself still separates folders.
+
 ### `file_options.text_type_default`
 
 **Default:** `"letter"` · **CLI override:** `--text-type` · **Env default:** [`TEXT_TYPE_DEFAULT`](env.md#general-defaults) · **Read by:** `get_textType()` in `ofscraper/utils/config/data.py`
 
-Whether `textlength` counts `letter`s or `word`s. Any other value falls back to the default. The `-tt`/`--text-type` option overrides it.
+Whether `textlength` counts `letter`s or `word`s, matched without regard to case. Any other value falls back to the default. The `-tt`/`--text-type` option overrides it.
+
+### `file_options.forbidden_characters`
+
+**Default:** `"remove"` · **Env default:** [`FORBIDDEN_CHARACTERS_DEFAULT`](env.md#general-defaults) · **Read by:** `get_forbidden_characters()` in `ofscraper/utils/config/data.py`
+
+What happens to the characters a Windows file name can't hold (`< > : " / \ | ? *`) in captions and labels, and in the rest of the name to the ones this system can't hold: all of them on Windows, only `/` on macOS and Linux (where a `:` from a date format stays). `remove` drops them. `replace` puts a full-width look-alike in each one's place (`：` for `:`, `？` for `?`), so `Q&A: what?` keeps its punctuation. Control characters, and the `;` captions drop, are removed either way. Matched without regard to case; any other value falls back to the default. A `naming_script` that sets the name itself is left alone.
 
 ### `file_options.truncation_default`
 
@@ -162,15 +225,54 @@ When true, final file paths longer than the operating system's limit are shorten
 
 **Default:** `"media_id"` · **Env default:** [`FILENAME_COLLISION_DEFAULT`](env.md#general-defaults) · **Read by:** `get_filename_collision()` in `ofscraper/utils/config/data.py`
 
-What happens when a download's target path already holds a different file. `overwrite` keeps the old behaviour: the larger file wins. Any other value saves the new file as `name_<media_id>`, then `name_<media_id>_2` and so on. An existing file with identical content is kept. With `--allow-dupes`, an identical file counts as this download only when the database records it for the same media and post; otherwise it is another post's copy and the new one gets its own name, in both modes.
+What happens when a download's target path already holds a different file.
+
+- **`media_id` (or any value other than `overwrite`):** Saves the new file as `name_<media_id>`, then `name_<media_id>_2` and so on. An existing file with identical content is kept. With `--allow-dupes`, an identical file counts as this download only when the database records it for the same media and post; otherwise it is another post's copy and the new one gets its own name, in both modes.
+- **`overwrite`:** Keeps the old behaviour — the larger file wins.
+- **`--text` files:** Follow the same rule with the post ID (`name_<post_id>`, `name_<post_id>_2`, ...), unless `file_format` or `dir_format` already contains `{post_id}`. A text file that holds the post's text, or whose name has `{post_id}`, is the post's own and isn't rewritten without `--force-all`, unless it holds the caption's raw HTML as older versions wrote it; one that holds another post's text never is. With `overwrite`, it is skipped as before.
+
+## `live_options`
+
+### `live_options.save_location`
+
+**Default:** `""` · **Read by:** `get_live_save_location()` in `ofscraper/utils/config/data.py`
+
+Optional root directory override for livestream recordings (`onlyfans/live.py` and `fansly/live.py`). When empty, livestreams use `file_options.save_location`. On Fansly, a `Fansly` subfolder is added automatically unless `dir_format` or `file_format` includes `{site_name}` (or `{sitename}`). Surrounding quotes are stripped. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders.
+
+### `live_options.dir_format`
+
+**Default:** `""` · **Read by:** `get_live_dirformat()` in `ofscraper/utils/config/data.py`
+
+Optional folder pattern for livestream recordings, relative to `save_location` (a full path is placed under it too). When empty, defaults to `{sitename}/{model_username}/Livestreams`.
+
+- **Supported placeholders** (and their underscore-free forms): `{model_username}`, `{username}`, `{model_id}`, `{first_letter}`, `{site_name}` (`OnlyFans` or `Fansly` — note that downloads use `Onlyfans`, so sharing one template creates two folders on case-sensitive disks), `{date}` and `{timestamp}` (start time as `YYYYMMDD_HHMMSS`), `{year}`, `{month}`, `{day}`, `{response_type}` (`Livestreams`), `{media_type}` (`Videos`), `{ext}`, `{save_location}`, `{root}`, `{config_path}`, `{profile}`, `{my_id}`, `{my_username}`, `{config}` and `{args}`.
+- **Fallback:** Post and media placeholders such as `{post_id}` or `{text}` don't apply. Unknown placeholders are logged at startup, and a template that can't be filled in falls back to the default names in the same save location with a warning so the stream is still recorded.
+
+### `live_options.file_format`
+
+**Default:** `""` · **Read by:** `get_live_fileformat()` in `ofscraper/utils/config/data.py`
+
+Optional filename pattern (without extension) for livestream recordings. When empty, defaults to `{model_username}_{date}_live`. When neither livestream template has `{date}` or `{timestamp}`, `_YYYYMMDD_HHMMSS` (the start time) is added to the name, with a warning at startup, so a creator's recordings don't share a file. It takes the placeholders listed under `live_options.dir_format`. The path is shortened to fit the system's limit as other downloads are, unless `truncation_default` is false.
+
+### `live_options.download_new`
+
+**Default:** `[]` · **Read by:** `get_live_download_new()` in `ofscraper/utils/config/data.py`
+
+OnlyFans creators whose new posts and messages `--live-watch` downloads as they arrive, in addition to the ones named with `--download-new`: a list or comma-separated string of usernames. A running `--live-watch` sees a change to this list within about 5 seconds, without a restart, so recordings go on. A creator who is added gets what's posted from then on, and those of their newest 50 posts that were locked at the last download and have opened since; run a normal download for the rest. While the file isn't valid JSON, the last list stays in use. See [`--download-new`](cli.md).
+
+### `live_options.mark_read`
+
+**Default:** `[]` · **Read by:** `get_live_mark_read()` in `ofscraper/utils/config/data.py`
+
+OnlyFans creators whose chats `--live-watch` marks as read as their messages arrive, in addition to the ones named with `--mark-read`: a list or comma-separated string of usernames. As with `live_options.download_new`, a running `--live-watch` sees a change without a restart. A creator who is added has their unread messages marked at once.
 
 ## `download_options`
 
 ### `download_options.filter`
 
-**Default:** `["Images", "Audios", "Videos"]` · **CLI override:** `--mediatype` · **Env default:** [`FILTER_DEFAULT`](env.md#general-defaults) · **Also reads:** `content_filter_options` · **Read by:** `get_filter()` in `ofscraper/utils/config/data.py`
+**Default:** `["Images", "Audios", "Videos"]` · **CLI override:** `--media-type` · **Env default:** [`FILTER_DEFAULT`](env.md#general-defaults) · **Also reads:** `content_filter_options` · **Read by:** `get_filter()` in `ofscraper/utils/config/data.py`
 
-The media types to process: a list or comma-separated string of Images, Audios and Videos (case-insensitive). An empty list processes all types. The `-mt`/`--mediatype` option overrides it.
+The media types to process: a list or comma-separated string of Images, Audios and Videos (case-insensitive). An empty list processes all types. The `-mt`/`--media-type` option overrides it.
 
 ### `download_options.auto_resume`
 
@@ -182,13 +284,13 @@ When true, a leftover `.part` file is resumed with an HTTP range request. When f
 
 **Default:** `0` · **CLI override:** `system_free_min` · **Env default:** [`SYSTEM_FREEMIN_DEFAULT`](env.md#general-defaults) · **Read by:** `get_system_freesize()` in `ofscraper/utils/config/data.py`
 
-The minimum free disk space. Once free space drops below it, scraping of further post areas stops with the message "Space min has been reached". It accepts bytes or a size string such as `10GB`. 0 disables the check. Space is measured on `OFSC_DISK_SPACE_CHECK_PATH` (default `/`), not on `save_location`. There is no CLI option for it.
+The minimum free disk space. Once free space drops below it, scraping of further post areas stops with the message "Space min has been reached". It accepts bytes or a size string such as `10GB`. 0 disables the check. Space is measured on the disk that holds `save_location`, and before each download on the disk of the folder it's saved under (a `type_options` or `creator_options` entry can set another), or on `OFSC_DISK_SPACE_CHECK_PATH` when that is set. The temporary folder (`temp_dir`) isn't checked. There is no CLI option for it.
 
 ### `download_options.max_post_count`
 
 **Default:** `0` · **CLI override:** `--max-post-count` · **Env default:** [`MAX_COUNT_DEFAULT`](env.md#general-defaults) · **Read by:** `get_max_post_count()` in `ofscraper/utils/config/data.py`
 
-The most media items (not posts) to download or process per creator, after all other filters. 0 means no cap. The `-xc`/`--max-post-count` and `-mxc`/`--max-media-count` options both override it, and they set the same value.
+The most media items (not posts) to download or process per creator, after all other filters. The newest are kept, and the log says how many the cap left out; `--media-sort` and `--media-desc` order the kept items but don't change which are kept. 0 or a negative value means no cap. The `-xc`/`--max-post-count` and `-mxc`/`--max-media-count` options both override it, and they set the same value.
 
 ### `download_options.verify_all_integrity`
 
@@ -196,13 +298,25 @@ The most media items (not posts) to download or process per creator, after all o
 
 When true, `ffprobe` checks ordinary (non-DRM) video and audio downloads and Fansly streams against the expected duration. A truncated file is deleted and reported as failed. It requires `ffprobe`. There is no CLI option for it.
 
+### `download_options.photo_preview_fallback`
+
+**Default:** `true` · **Env default:** [`PHOTO_PREVIEW_FALLBACK`](env.md#downloads) · **Read by:** `get_photo_preview_fallback()` in `ofscraper/utils/config/data.py`
+
+When true (the default), a photo whose full-size file the server sends empty, and that has no downloaded copy in the same post, is downloaded once more from OnlyFans' smaller preview after the creator's other downloads. The file is named as the full-size file plus `_preview` when the file name template uses `{filename}`, and the photo counts as downloaded. Each photo saved this way is logged as a warning, and a summary line counts them. A photo with no preview, or whose preview fails too, stays failed, as does every such photo when the option is false. It applies to photos only (`ofscraper/commands/scraper/actions/download/utils/empty_twins.py`). There is no CLI option for it.
+
+### `download_options.nfo`
+
+**Default:** `false` · **Env default:** [`NFO`](env.md#downloads) · **Read by:** `get_nfo()` in `ofscraper/utils/config/data.py`
+
+When true, every run writes the `.nfo` files that `--nfo` writes: after each creator's downloads, one next to each of the creator's downloaded videos that has none, with the post's caption, date and creator, for Jellyfin, Kodi and Emby. `--nfo` turns it on for a single run. Videos saved by earlier runs get one too, and an `.nfo` already there is kept (`ofscraper/commands/scraper/actions/download/utils/nfo.py`).
+
 ## `binary_options`
 
 ### `binary_options.ffmpeg`
 
 **Default:** `""` · **Env default:** [`FFMPEG_DEFAULT`](env.md#general-defaults) · **Read by:** `get_ffmpeg()` in `ofscraper/utils/config/data.py`
 
-The path to the ffmpeg executable. It is needed for DRM decryption and merging and for Fansly streams (version 6 or newer for DRM). If the path is empty or invalid, the app tries `OFSC_FFMPEG_DEFAULT`, then the pyffmpeg bundle, then `PATH`. Surrounding quotes are stripped.
+The path to the ffmpeg executable. It is needed for DRM decryption and merging and for Fansly streams (version 6 or newer for DRM). If the path is empty or invalid, the app tries `OFSC_FFMPEG_DEFAULT`, then `PATH`, then the pyffmpeg bundle (unpacked only when no other ffmpeg works). An ffmpeg that crashes reading a small MPEG-TS test file (some static builds do on newer Linux systems) is skipped with a warning, and used only if no other is found. Surrounding quotes are stripped. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders.
 
 ## `cdm_options`
 
@@ -210,13 +324,13 @@ The path to the ffmpeg executable. It is needed for DRM decryption and merging a
 
 **Default:** `null` · **CLI override:** `--private-key` · **Read by:** `get_private_key()` in `ofscraper/utils/config/data.py`
 
-The path to the Widevine CDM private key file (`private_key.pem`). It is read when key-mode is `manual`. The `-pk`/`--private-key` option overrides it. Surrounding quotes are stripped.
+The path to the Widevine CDM private key file (`private_key.pem`). It is read when key-mode is `manual`. The `-pk`/`--private-key` option overrides it. Surrounding quotes are stripped. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders.
 
 ### `cdm_options.client-id`
 
 **Default:** `null` · **CLI override:** `--client-id` · **Read by:** `get_client_id()` in `ofscraper/utils/config/data.py`
 
-The path to the Widevine CDM client ID blob (`client_id.bin`). It is read when key-mode is `manual`. The `-ci`/`--client-id` option overrides it. Surrounding quotes are stripped.
+The path to the Widevine CDM client ID blob (`client_id.bin`). It is read when key-mode is `manual`. The `-ci`/`--client-id` option overrides it. Surrounding quotes are stripped. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders.
 
 ### `cdm_options.key-mode-default`
 
@@ -228,7 +342,7 @@ How DRM content keys are obtained. `manual` (the default) uses the local CDM fil
 
 ### `performance_options.download_sems`
 
-**Default:** `6` · **CLI override:** `--downloadsem` · **Env default:** [`DOWNLOAD_SEM_DEFAULT`](env.md#general-defaults) · **Read by:** `get_download_semaphores()` in `ofscraper/utils/config/data.py`
+**Default:** `6` · **CLI override:** `--download-sem` · **Env default:** [`DOWNLOAD_SEM_DEFAULT`](env.md#general-defaults) · **Read by:** `get_download_semaphores()` in `ofscraper/utils/config/data.py`
 
 The number of downloads that run at the same time. The worker thread pool is twice this size. It must be at least 1, and 0 or a negative number falls back to the default. The `--sem`/`-sd` option overrides it.
 
@@ -242,21 +356,33 @@ The maximum download speed in bytes per second, shared across downloads. It acce
 
 ### `content_filter_options.block_ads`
 
-**Default:** `false` · **Env default:** [`BLOCKED_ADS_DEFAULT`](env.md#general-defaults) · **Read by:** `get_block_ads()` in `ofscraper/utils/config/data.py`
+**Default:** `false` · **CLI override:** `--block-ads` · **Env default:** [`BLOCKED_ADS_DEFAULT`](env.md#general-defaults) · **Read by:** `get_block_ads()` in `ofscraper/utils/config/data.py`
 
-When true, posts whose text matches a built-in advertising regex (#ad, giveaway, shoutout, promo and similar) are excluded. This is added on top of any `--neg-filter` patterns. The `-ba`/`--block-ads` flag turns it on for one run.
+When true, posts whose text matches a built-in advertising regex (#ad, giveaway, shoutout, promo and similar) are excluded. This is added on top of any `--neg-filter` patterns. Free posts and messages with up to three files are also excluded for promo wording such as "free vip", "unlock ... for free" or "menu reviews". Free messages with up to three files are also excluded when they tag or link to another creator, or send you to one without a name ("her new page", "go say hi to", "my bestie just started an OF"). Posts and paid messages that do so are kept, except free posts with up to three files that were posted to disappear within a day, or that come from an OnlyFans account in a network of accounts that advertise each other. From such an account, free posts and messages with wording such as "when you sub", "new to OF" or "free access" are excluded too. Such an account's profile links to onlymybesties.com, findmybesties.com, knowmybesties.com, meetmybesties.com, seemybesties.com, collegebesties.com, collegeclubb.com, myfriendss.com, meetmygirls.com or findmybabes.com, or to a site that at least two of the creators it promotes link to as well. For the latter, up to six of their profiles are read, at most once a day; sites that anyone may link to, such as Instagram or Linktree, don't count. The `-ba`/`--block-ads` flag turns it on for one run.
+
+### `content_filter_options.block_sticker_ads`
+
+**Default:** `false` · **Read by:** `get_block_sticker_ads()` in `ofscraper/utils/config/data.py`
+
+Opt-in check that skips free downloaded images that are ads. Without tesseract OCR it finds tilted white-pill @username promo stickers and light screenshots of text. With tesseract installed it also reads each free image and skips those with a menu ("tip menu", "special menu"), the `block_ads` wording, or two of: premade, customs, "ask me"/"DM me"; and it keeps stickers with the creator's own handle. A creator's own menus are skipped too. A skipped image is marked as a permanent skip.
+
+### `content_filter_options.block_blurred_previews`
+
+**Default:** `false` · **Read by:** `get_block_blurred_previews()` in `ofscraper/utils/config/data.py`
+
+Opt-in visual check that skips heavily blurred free teaser preview images (using center-80% Laplacian variance so sharp corner watermarks are ignored).
 
 ### `content_filter_options.file_size_max`
 
 **Default:** `0` · **CLI override:** `--size-max` · **Env default:** [`FILE_SIZE_MAX_DEFAULT`](env.md#general-defaults) · **Also reads:** `download_options`, `file_size_limit` · **Read by:** `get_filesize_max()` in `ofscraper/utils/config/data.py`
 
-Media larger than this are skipped at download time. The `db` command and the table view also apply it. It accepts bytes or a size string such as `500MB`. 0 means no limit, and an unparseable value is treated as 0. The `-sx`/`--size-max` option overrides it.
+Media larger than this are skipped at download time. The `db` command filters by known size. Check tables keep rows visible because sizes are unknown until download. It accepts bytes or a size string such as `500MB`. 0 means no limit, and an unparseable value is treated as 0. The `-sx`/`--size-max` option overrides it.
 
 ### `content_filter_options.file_size_min`
 
 **Default:** `0` · **CLI override:** `--size-min` · **Env default:** [`FILE_SIZE_MIN_DEFAULT`](env.md#general-defaults) · **Also reads:** `download_options` · **Read by:** `get_filesize_min()` in `ofscraper/utils/config/data.py`
 
-Media smaller than this are skipped at download time. The `db` command and the table view also apply it. It accepts bytes or a size string. 0 means no limit, and an unparseable value is treated as 0. The `-sm`/`--size-min` option overrides it.
+Media smaller than this are skipped at download time. The `db` command filters by known size. Check tables keep rows visible because sizes are unknown until download. It accepts bytes or a size string. 0 means no limit, and an unparseable value is treated as 0. The `-sm`/`--size-min` option overrides it.
 
 ### `content_filter_options.length_max`
 
@@ -276,7 +402,10 @@ The minimum duration in seconds. Shorter videos are filtered out. Only videos wi
 
 **Default:** `"digital"` · **CLI override:** `--dynamic-rules` · **Env default:** [`DYNAMIC_OPTIONS_ALL`](env.md#dynamic-rules), [`DYNAMIC_RULE_DEFAULT`](env.md#dynamic-rules) · **Read by:** `get_dynamic()` in `ofscraper/utils/config/data.py`
 
-Which source of OnlyFans request-signing rules to use. Allowed values: `xagler`, `rafa`, `digitalcriminals` (aliases `dc`, `digital`, `digitals`, `digitalcriminal`, `datawhores`; the config menu lists and saves it as `digital`), `generic` (needs `OF_DYNAMIC_GENERIC_URL`) and `manual` (needs `OFSC_DYNAMIC_RULE_MANUAL`). Unknown values fall back to the default with a warning. `datawhores` was its own rule source until OnlyFans stopped accepting its rule; it's now an alias for `digitalcriminals`, so configs that name it keep working. If the chosen source fails, isn't configured, or returns an unusable rule (incomplete, or obsolete such as a 2024 rule OnlyFans rejects), `digitalcriminals`, `rafa` and `xagler` are tried in order and the one used is logged. If none returns a usable rule, the auth check reports that auth couldn't be verified rather than bad auth, and the next request tries again. The `-dr`/`--dynamic-rules` option overrides it.
+Which source of OnlyFans request-signing rules to use. The `-dr`/`--dynamic-rules` option overrides it.
+
+- **Allowed values:** `xagler`, `rafa`, `digitalcriminals` (aliases `dc`, `digital`, `digitals`, `digitalcriminal`, `datawhores`; the config menu lists and saves it as `digital`), `generic` (needs `OF_DYNAMIC_GENERIC_URL`) and `manual` (needs `OFSC_DYNAMIC_RULE_MANUAL`). Unknown values fall back to the default with a warning. `datawhores` is now an alias for `digitalcriminals`, so existing configs keep working.
+- **Fallback:** If the chosen source fails, isn't configured, or returns an unusable rule (incomplete or obsolete), `digitalcriminals`, `rafa` and `xagler` are tried in order and the one used is logged. The same happens when OnlyFans refuses the rule at the login check. The last resort is the rule OnlyFans' own site had when you last logged in with a browser window, which is saved as `signing_rule.json` in the config folder. A warning then asks to report it, so that the published rules can be brought up to date. None is saved where the JavaScript engine isn't available, such as Macs with Intel processors and Windows on ARM. If none returns a usable rule, the auth check reports that auth couldn't be verified rather than bad auth, and the next request tries again.
 
 ### `advanced_options.skip_unavailable_content`
 
@@ -286,9 +415,9 @@ When true, timeline, pinned, archived, stories and highlights are not scraped fo
 
 ### `advanced_options.downloadbars`
 
-**Default:** `false` · **CLI override:** `--downloadbars` · **Env default:** [`PROGRESS_DEFAULT`](env.md#general-defaults) · **Read by:** `get_show_downloadprogress()` in `ofscraper/utils/config/data.py`
+**Default:** `false` · **CLI override:** `--download-bars` · **Env default:** [`PROGRESS_DEFAULT`](env.md#general-defaults) · **Read by:** `get_show_downloadprogress()` in `ofscraper/utils/config/data.py`
 
-When true, the app shows a progress bar for each file being downloaded, in addition to the overall progress. The `-db`/`--downloadbars` flag can turn it on but not off.
+When true, the app shows a progress bar for each file being downloaded, in addition to the overall progress. The `-db`/`--download-bars` flag can turn it on but not off.
 
 ### `advanced_options.cache-mode`
 
@@ -312,13 +441,13 @@ When true, post and message text is stored in the database with HTML tags remove
 
 **Default:** `null` · **Env default:** [`TEMP_FOLDER_DEFAULT`](env.md#general-defaults) · **Read by:** `get_TempDir()` in `ofscraper/utils/config/data.py`
 
-The root folder for in-progress (`.part`) downloads. It is laid out with `dir_format`, like the final location. When unset, temp files are written under `save_location`. Surrounding quotes are stripped.
+The root folder for in-progress (`.part`) downloads. It is laid out with `dir_format`, like the final location. When unset, temp files are written under `save_location`. Surrounding quotes are stripped. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders.
 
 ### `advanced_options.remove_hash_match`
 
 **Default:** `null` · **Env default:** [`HASHED_DEFAULT`](env.md#general-defaults) · **Read by:** `get_hash()` in `ofscraper/utils/config/data.py`
 
-`true` hashes every download and, after each creator finishes, deletes later files whose hash matches an earlier file for the same creator and media type, keeping the first copy. A file is deleted only if its content still matches the kept file. Files shared by several posts, and per-post copies under `--allow-dupes`, are left alone. The first run with it on also removes duplicates recorded by earlier runs. For each removed copy, the database then points to the kept file. Nothing is removed in a text-only run, from the check table, or once a stop is requested. Only `true` deletes (via `OFSC_HASHED_DEFAULT`: `true`, `1`, `yes` or `on`). `false` only records hashes; `null` skips hashing.
+`true` hashes every download and, after each creator finishes, deletes later files whose hash matches an earlier file for the same creator and media type, keeping the first copy. A file is deleted only if its content still matches the kept file. Files shared by several posts, and per-post copies under `--allow-dupes`, are left alone. The first run with it on also removes duplicates recorded by earlier runs. For each removed copy, the database then points to the kept file. Nothing is removed in a text-only run, from the check table, or once a stop is requested. `false` only records hashes. `"off"` (Don't Hash Files) skips hashing even when `OFSC_HASHED_DEFAULT` is set. A missing key or `null` uses `OFSC_HASHED_DEFAULT` at runtime. Without that variable it skips hashing. Setting the variable to `true`, `1`, `yes` or `on` enables duplicate removal.
 
 ### `advanced_options.infinite_loop_action_mode`
 
@@ -334,15 +463,21 @@ When true and no `--after` is given, each area is scanned only from the newest p
 
 On Fansly download runs, the timeline and messages are paged newest first, and each finished scan records the newest post it saw. The next run stops at the first page whose posts are all at or below that post, once no older post has media left to download. Only an unstopped download scan that reached the last page (or stopped by this rule) records the marker; runs that need the whole list first (`--max-post-count` or sort options) never use it. A full scan still runs on a creator's first run, when access changed (subscribed, following or tier), with `--post-id` or `--force-all`, when the last full scan is older than `FANSLY_FULL_SCAN_DAYS` days (default 7), or in the full-scan cases above. A post that appears later with an older date, or media added later to an already-scanned post, is found only by a full scan (`--after 2000` forces one).
 
+### `advanced_options.start_in_scrape`
+
+**Default:** `true` · **Read by:** `get_start_in_scrape()` in `ofscraper/utils/config/data.py`
+
+When true, interactive TUI launches open directly in the Scrape Run Builder instead of the Home Workspace.
+
 ### `advanced_options.default_user_list`
 
-**Default:** `"main"` · **CLI override:** `--user_list` · **Env default:** [`DEFAULT_USER_LIST`](env.md#general-defaults) · **Read by:** `get_default_userlist()` in `ofscraper/utils/config/data.py`
+**Default:** `"main"` · **CLI override:** `--user-list` · **Env default:** [`DEFAULT_USER_LIST`](env.md#general-defaults) · **Read by:** `get_default_userlist()` in `ofscraper/utils/config/data.py`
 
 The OnlyFans user lists to select creators from when `-ul`/`--user-list` is not given. It is a list or a comma-separated string. The reserved names `ofscraper.main`, `ofscraper.active` and `ofscraper.expired` mean all, active and expired subscriptions. Names are matched case-insensitively.
 
 ### `advanced_options.default_black_list`
 
-**Default:** `[]` · **CLI override:** `--black_list` · **Env default:** [`DEFAULT_BLACK_LIST`](env.md#general-defaults) · **Read by:** `get_default_blacklist()` in `ofscraper/utils/config/data.py`
+**Default:** `[]` · **CLI override:** `--black-list` · **Env default:** [`DEFAULT_BLACK_LIST`](env.md#general-defaults) · **Read by:** `get_default_blacklist()` in `ofscraper/utils/config/data.py`
 
 The OnlyFans user lists whose members are excluded from selection when `-bl`/`--black-list` is not given. It is a list or a comma-separated string. Names are matched case-insensitively.
 
@@ -356,13 +491,13 @@ The age in hours after which `.log` files in the logging directory are deleted a
 
 **Default:** `"custom"` · **Env default:** [`SSL_VALIDATION_DEFAULT`](env.md#general-defaults) · **Read by:** `get_ssl_verify()` in `ofscraper/utils/config/data.py`
 
-The TLS mode for HTTP sessions. `false` (also `0`, `none` or empty) turns certificate verification off. `default` uses Python's standard SSL context. Any other value (normally `custom`) uses the hardened custom context in `cert.py`, which shapes the TLS fingerprint. A legacy JSON boolean (`true` or `false`) is read as `custom`.
+The TLS mode for HTTP sessions. `false` (also `0`, `none` or empty) turns certificate verification off. `default` uses Python's standard SSL context. Any other value (normally `custom`) uses the hardened custom context in `cert.py`, which shapes the TLS fingerprint. A legacy JSON boolean (`true` or `false`) is read as `custom`. `ofscraper doctor` warns about a value that would be used as `custom` this way.
 
 ### `advanced_options.env_files`
 
 **Default:** `[]` · **Also reads:** `script_options`, `scripts` · **Read by:** `get_env_files()` in `ofscraper/utils/config/data.py`
 
-A list of `.env`, `.yaml`/`.yml` or `.json` files whose values are loaded as environment variables (`OFSC_*` overrides) before settings are built. Later files override earlier ones. Before them, the app loads a `.env` file found by python-dotenv. It searches upward from `ofscraper/utils/of_env/`, and from the working folder only in the standalone binaries, the REPL or a debugger. The `--env-files` option replaces this list for one run.
+A list of `.env`, `.yaml`/`.yml` or `.json` files whose values are loaded as environment variables (`OFSC_*` overrides) before settings are built. Later files override earlier ones. Paths support a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. Before them, the app loads a `.env` file found by python-dotenv. It searches upward from `ofscraper/utils/of_env/`, and from the working folder only in the standalone binaries, the REPL or a debugger. The `--env-files` option replaces this list for one run.
 
 ### `advanced_options.database_url`
 
@@ -376,31 +511,42 @@ Not a setting: a note for anyone who looks for the PostgreSQL address here. The 
 
 **Default:** `null` · **CLI override:** `--after-action-script` · **Env default:** [`AFTER_ACTION_SCRIPT_DEFAULT`](env.md#general-defaults) · **Also reads:** `advanced_options` · **Read by:** `get_after_action_script()` in `ofscraper/utils/config/data.py`
 
-An executable that runs after each user is processed by the like, unlike or download actions. It also runs after scrape-paid, check and manual downloads. It receives JSON with the username, media and posts on stdin. The `-aas`/`--after-action-script` option overrides it.
+An executable that runs after each user is processed by the like, unlike or download actions. It also runs after scrape-paid, check and manual downloads. It receives JSON with the username, media and posts on stdin. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. The `-aas`/`--after-action-script` option overrides it.
 
 ### `script_options.post_script`
 
 **Default:** `null` · **CLI override:** `--post-script` · **Env default:** [`POST_SCRIPT_DEFAULT`](env.md#general-defaults) · **Also reads:** `advanced_options`, `scripts` · **Read by:** `get_post_script()` in `ofscraper/utils/config/data.py`
 
-An executable that runs once when the program finishes. It receives JSON on stdin that lists processed and unprocessed users for the like, unlike, download and scrape-paid activities. The `-ps`/`--post-script` option overrides it.
+An executable that runs once when the program finishes. It receives JSON on stdin that lists processed and unprocessed users for the like, unlike, download and scrape-paid activities, plus a `summary` key: the run's record (site, profile, command, start and finish times, outcome, exit status (`status`, `status_label`), download/metadata/text totals, creators done and not finished, and each creator's new files, bytes and failures), or `null` when it couldn't be built. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. The `-ps`/`--post-script` option overrides it.
+
+### `script_options.alert_script`
+
+**Default:** `null` · **Env default:** [`ALERT_SCRIPT_DEFAULT`](env.md#general-defaults) · **Read by:** `get_alert_script()` in `ofscraper/utils/config/data.py`
+
+An executable that runs when something needs a person: the login is rejected (at the start or partway through a run), the free-space limit is reached, or a daemon pass fails. It receives JSON on stdin with `kind` (`login`, `disk_full` or `daemon_pass`), `message`, `site` and `profile`. Each kind is sent when it starts failing and again when it recovers, not on every daemon pass; `disk_full` recovers once every disk downloads are saved on (`save_location`'s and each `type_options` and `creator_options` one's) is above the limit. The same alerts go to Discord at any `-dc`/`--discord` level except `OFF`. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. The `--alert-script` option overrides it.
 
 ### `script_options.naming_script`
 
 **Default:** `null` · **CLI override:** `--naming-script` · **Env default:** [`NAMING_SCRIPT_DEFAULT`](env.md#general-defaults) · **Also reads:** `advanced_options`, `scripts` · **Read by:** `get_naming_script()` in `ofscraper/utils/config/data.py`
 
-An executable that runs for each download to choose its path. It receives JSON about the media, post and current formats on stdin. Non-empty stdout is used as the full file path, in place of `dir_format` and `file_format`. Programs the script starts are stopped once it exits, times out or is cancelled, and when ofscraper exits (a warning is logged when the script exits and leaves any running). `nohup` and `&` don't keep a program running. On Linux and macOS, a program started in its own session (for example with `setsid`) is left running; on Windows, none is. The `-ns`/`--naming-script` option overrides it.
+An executable that runs for each download to choose its path. It receives JSON about the media, post and current formats on stdin. Non-empty stdout is used as the full file path, in place of `dir_format` and `file_format`. Programs the script starts are stopped once it exits, times out or is cancelled, and when ofscraper exits (a warning is logged when the script exits and leaves any running). `nohup` and `&` don't keep a program running. On Linux and macOS, a program started in its own session (for example with `setsid`) is left running; on Windows, none is. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. The `-ns`/`--naming-script` option overrides it.
 
 ### `script_options.after_download_script`
 
 **Default:** `null` · **CLI override:** `--after-download-script` · **Env default:** [`AFTER_DOWNLOAD_SCRIPT_DEFAULT`](env.md#general-defaults) · **Also reads:** `advanced_options`, `scripts` · **Read by:** `get_after_download_script()` in `ofscraper/utils/config/data.py`
 
-An executable that runs after each file is downloaded (text files included). It receives the final file path on stdin. Programs the script starts are stopped once it exits, times out or is cancelled, and when ofscraper exits (a warning is logged when the script exits and leaves any running). `nohup` and `&` don't keep a program running. On Linux and macOS, a program started in its own session (for example with `setsid`) is left running; on Windows, none is. The `-adl`/`--after-download-script` option overrides it.
+An executable that runs after each file is downloaded (text files included). It receives the final file path on stdin. Programs the script starts are stopped once it exits, times out or is cancelled, and when ofscraper exits (a warning is logged when the script exits and leaves any running). `nohup` and `&` don't keep a program running. On Linux and macOS, a program started in its own session (for example with `setsid`) is left running; on Windows, none is. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. The `-adl`/`--after-download-script` option overrides it.
 
 ### `script_options.skip_download_script`
 
 **Default:** `null` · **CLI override:** `--skip-download-script` · **Env default:** [`SKIP_DOWNLOAD_SCRIPT_DEFAULT`](env.md#general-defaults) · **Also reads:** `advanced_options`, `scripts` · **Read by:** `get_skip_download_script()` in `ofscraper/utils/config/data.py`
 
-An executable that runs before each download. Receives JSON about the media, post and total size on stdin, and is called once per file (per track for DRM video) per run. Printing `false` or nothing skips the file for this run only: it is counted as skipped, not saved as downloaded, and asked about again on the next run. Printing `skip-permanent` (any case) skips it for good: counted as skipped and saved as downloaded with no file, so it isn't asked about again. Undo permanent skips with `--retry-permanent-skips` or `ofscraper db --unmark-permanent-skips`. Any other output, or a failed script, lets the download proceed. Before #351, `false` and nothing also saved the file as downloaded; print `skip-permanent` to keep that behaviour. Programs the script starts are stopped once it exits, times out or is cancelled, and when ofscraper exits (a warning is logged when the script exits and leaves any running). `nohup` and `&` don't keep a program running. On Linux and macOS, a program started in its own session (for example with `setsid`) is left running; on Windows, none is. The `-sdl`/`--skip-download-script` option overrides it.
+An executable that runs before each download. Receives JSON about the media, post and total size on stdin, and is called once per file (per track for DRM video) per run. Supports a leading `~` and `{configpath}`/`{config_path}`, `{profile}`, `{home_directory}`/`{home}` and `{save_location}`/`{root}` placeholders. The `-sdl`/`--skip-download-script` option overrides it.
+
+- **`false` or empty output:** Skips the file for this run only (counted as skipped, not saved as downloaded, and asked about again on the next run). Before #351, this also saved the file as downloaded; print `skip-permanent` to keep that behaviour.
+- **`skip-permanent` (any case):** Skips it for good (counted as skipped and saved as downloaded with no file, so it isn't asked about again). Undo with `--retry-permanent-skips` or `ofscraper db --unmark-permanent-skips`.
+- **Any other output (or a failed script):** Lets the download proceed.
+- **Child processes:** Programs the script starts are stopped once it exits, times out or is cancelled, and when ofscraper exits (a warning is logged if any are left running). `nohup` and `&` don't keep a program running; on Linux and macOS, a program started in its own session (for example with `setsid`) is left running; on Windows, none is.
 
 ## `responsetype`
 

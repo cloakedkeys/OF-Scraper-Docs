@@ -8,15 +8,51 @@ description: Automate liking & downloading OnlyFans posts
 
 ## Basic Run
 
-Running with no arguments opens the interactive prompt menus:
+Running with no arguments opens the full-screen interactive app:
 
 ```sh
 ofscraper
 ```
 
+* [Using Prompts](../using-prompts/)
 * [Downloading Content](basic-actions/selecting-posts/)
 * [Model Filtering/Sorting](model-selection-sorting/)
 * [Liking/Unliking Post](basic-actions/liking-unliking-post.md)
+
+***
+
+## Shorter everyday commands (3.20.0+)
+
+All classic flags still work, and 3.20.0 adds shorter everyday shortcuts (you can also configure a run visually in `ofscraper` and click **Copy Cmd**):
+
+```sh
+# Pass creators directly to download or live (use ALL for everyone you follow)
+ofscraper download creator_one creator_two
+ofscraper download ALL
+ofscraper live creator_one
+
+# Run a saved preset (or list your presets)
+ofscraper run daily
+ofscraper run --list
+
+# Natural ranges for date, size, and video length
+ofscraper download creator_one --date 2026-01-01..2026-01-31 --size 10mb..1gb --length 30s..10m
+
+# One-run config overrides and quick off-toggles
+ofscraper download creator_one --set download_options.nfo=true --no-block-ads
+
+# Grouped check subcommands
+ofscraper check posts creator_one
+ofscraper check messages creator_one
+```
+
+Other helpful 3.20.0 options:
+
+* `--help` shows everyday options; `--help-all` shows every flag.
+* `--self-media-only` downloads only the media you sent in messages (pair with `--download-area Messages`).
+* `--restricted any|only|skip` filters by restricted creators.
+* `OFSC_CAREFUL=1` lowers concurrency, adds longer gaps between requests, and caps simultaneous downloads at 2.
+* **Smart repeat runs:** repeat runs automatically skip OnlyFans areas and Fansly walls/messages that haven't changed since your last scrape, so routine runs finish much faster. Everything still gets a full check every 7 days (`OFSC_FULL_SCAN_DAYS`; set `OFSC_FULL_SCAN_DAYS=0` to scan every OnlyFans area in full on every run).
 
 ***
 

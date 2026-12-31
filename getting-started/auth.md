@@ -32,9 +32,29 @@ Older files with `auth_uid_` still work.
 
 ***
 
+## Log in with your browser
+
+The easiest way: log in as you normally would, and OF-Scraper saves your full cookie set, headers, and a fallback signing rule automatically.
+
+1. Run `ofscraper`. Open **6. Settings & Auth** (key `6`) → **Auth & Profiles** (if no login is saved yet, clicking **1. Scrape** takes you straight there).
+2. Click **Browser Login** and choose a browser you already have installed. Only installed browsers are listed.
+3. Log in to OnlyFans in the window that opens, and finish any age, ID, or 2FA check.
+4. Once you see your feed, close the browser window. Wait up to 10 seconds for OF-Scraper to save `auth.json` — the top bar updates to **Auth: Configured**, and you can click **Test Connection** to verify.
+
+<figure><img src="../.gitbook/assets/tui-settings-auth.svg" alt="Settings and Auth screen showing the Browser Login button on the Auth and Profiles tab"><figcaption><p>Click <strong>Browser Login</strong> on the Auth &amp; Profiles tab.</p></figcaption></figure>
+
+Good to know:
+
+* **Your normal browser isn't touched:** the login window uses a temporary profile that is deleted right afterwards.
+* **Saved passwords:** because that temporary profile is clean, it doesn't have your saved passwords or extensions. Copy and paste your password from your password manager. (If you're already logged in to OnlyFans in Firefox, [Browser Extraction](#browser-extraction) can read that session instead, though you still copy `x-bc` and `User-Agent` yourself.)
+* **Supported browsers:** Chrome, Edge, Brave, Vivaldi, Chromium, Firefox, LibreWolf, and Safari on macOS (Safari's window isn't the full Safari app, so passkeys and **Sign in with Google** may not work in it). It also works for [Fansly](../fansly.md#fansly-auth).
+* **Docker or headless Linux:** Browser Login isn't offered when there is no desktop screen — use one of the methods below instead.
+
+***
+
 ## Auto methods
 
-You have two automatic options for fetching authentication info. If possible, use the cookie helper: it takes the least effort once set up.
+These two options also fetch authentication info, with some extra setup or copying. The cookie helper takes the least effort of the two once it's set up.
 
 ### M-rcus Cookie Helper
 
@@ -72,9 +92,10 @@ With this option, you enter all required fields manually:
 }
 ```
 
-#### Step One: Creating the 'auth.json' File
+#### Step One: Opening Manual Auth Entry
 
-Run `ofscraper` in your terminal. Because no `auth.json` exists yet, OF-Scraper creates one and prompts you for your auth details.
+* **In the interactive app:** Run `ofscraper`, open **6. Settings & Auth** (key `6`) → **Auth & Profiles**, and click **Manual Edit** to enter each field at a prompt.
+* **In Docker, SSH, or `--no-rich`:** Run `ofscraper --no-rich` and choose **Edit auth.json**, or create `~/.config/ofscraper/main_profile/auth.json` directly using the JSON template above.
 
 #### Step Two: Getting Your Auth Info
 

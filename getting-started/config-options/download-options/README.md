@@ -18,7 +18,7 @@ When set to `false`, OF-Scraper deletes `.part` files and can't auto-resume inte
 
 > ℹ️ Set to `0` to disable.
 
-Stops scraping further post areas (`"Space min has been reached"`) once free space drops below the limit. Accepts bytes or a size string such as `10GB`. Space is measured on `OFSC_DISK_SPACE_CHECK_PATH` (default `/`), not `save_location`.
+Stops scraping further post areas (`"Space min has been reached"`) once free space drops below the limit. Accepts bytes or a size string such as `10GB`. By default, free space is measured on the disk that holds `save_location` (or each override folder's disk); set `OFSC_DISK_SPACE_CHECK_PATH` only if you want to check a different path.
 
 Checked:
 
@@ -27,7 +27,7 @@ Checked:
 
 ### verify\_all\_integrity
 
-Default `false`. When `true`, ordinary video and audio downloads and Fansly streams are checked with `ffprobe` against the expected duration, and any truncated file is deleted and reported as failed. Requires `ffprobe`.
+Default `false`. When `true`, ordinary video and audio downloads and Fansly streams are checked with `ffprobe` against the expected duration, and any truncated file is deleted and reported as failed. Requires `ffprobe`. The allowed duration difference can be adjusted with `OFSC_INTEGRITY_TOLERANCE` (default `3` seconds).
 
 ### photo\_preview\_fallback
 
@@ -45,7 +45,9 @@ Default `false`. When `true`, writes an `.nfo` file (caption, date, creator) nex
 
 ## Media Filtering Options
 
-These settings control which media is downloaded.
+These settings control which media is downloaded. All of them appear on the **Downloads** tab in **6. Settings & Auth**.
+
+> ℹ️ **Where these live in `config.json` (and `--set`):** `filter` and `max_post_count` are under `download_options`. Size limits, length limits, and the `block_*` ad filters below are under `content_filter_options` (for example, `--set content_filter_options.block_ads=true`).
 
 ### filter
 
@@ -83,11 +85,19 @@ Filters out videos shorter than the given length (in seconds).
 
 ### block\_ads
 
-Removes posts matching the built-in ad regex:
+Default `false`. Skips promotional posts and messages, including cross-promo messages (even without naming another creator), posts from ad-network accounts, disappearing promo posts, and text matching the built-in ad regex. The run summary reports how many ads were skipped. You can override this off for a single run with `--no-block-ads`.
 
-```python
-r"(#(?:ad|ads|AD|advertising|sponsored|promotion)|trial|giveaway|\Buser\s+promo|shoutout|endorsement)"
-```
+### block\_sticker\_ads
+
+> ℹ️ **Since 3.20.0.**
+
+Default `false`. Opt-in visual and OCR filter that skips free promotional ad images (visual sticker detection works out of the box, and Tesseract OCR also reads text such as tip menus; turning this on in **Settings & Auth** offers to install Tesseract if missing). Paid images are never checked. To scan an existing download library (dry-run preview by default), run `ofscraper db scan-ads`.
+
+### block\_blurred\_previews
+
+> ℹ️ **Since 3.20.0.**
+
+Default `false`. Opt-in filter that skips heavily blurred free preview images. Paid images are never checked.
 
 ### max\_post\_count
 

@@ -22,23 +22,27 @@ uv tool install "ofscraper-community[ffmpeg]"
 
 The `[ffmpeg]` part includes FFmpeg, which is needed for protected videos. If you get `ofscraper` not found, run `uv tool update-shell` and reopen your terminal. See [Install](installation/README.md) for other install methods.
 
-### 3. Run it once
+### 3. Open OF-Scraper
 
 ```sh
 ofscraper
 ```
 
-This creates your config folder (`.config/ofscraper` in your home folder — see [Config Location](getting-started/config-options/config-location.md)) and opens the menu. Press `Ctrl+C` to close it; you'll set up your login next.
+This creates your config folder (`.config/ofscraper` in your home folder — see [Config Location](getting-started/config-options/config-location.md)) and opens the full-screen interactive app. You can use your **mouse**, **arrow keys**, or **number keys (`1`–`6`)**, and press `Esc` to go back.
+
+<figure><img src=".gitbook/assets/tui-home.svg" alt="OF-Scraper 3.20 Home screen"><figcaption><p>The OF-Scraper Home screen. Once your login is set up, <code>ofscraper</code> opens straight into <strong>1. Scrape</strong> (press <code>Esc</code> to return here). See the <a href="getting-started/beginners-guide.md">Beginner's Guide</a> for a full visual walkthrough.</p></figcaption></figure>
 
 ### 4. Set up your login
 
-Follow [Auth](getting-started/auth.md). The [auto methods](getting-started/auth.md#auto-methods) are the easiest.
+Open **6. Settings & Auth** (key `6`) → **Auth & Profiles** → **Browser Login**, pick a browser you already have installed, log in, and close the browser window. Wait a few seconds until the top bar says **Auth: Configured** (for Fansly, press `s` first to switch sites). See [Auth](getting-started/auth.md#log-in-with-your-browser) for details and headless/Docker alternatives.
 
 ### 5. Set up DRM keys *(optional)*
 
 Protected (DRM) videos need two key files — see [CDM Setup](cdm-options/README.md). You can skip this for now; everything else downloads without it.
 
 ### 6. Check your setup
+
+Press `Esc` to return to the Home screen and open **5. Tools & Doctor** (key `5`) → **Doctor & Health** → **Run Online Check**, or run in your terminal:
 
 ```sh
 ofscraper doctor --online
@@ -48,7 +52,13 @@ Fix any `FAIL` line before moving on (it tells you what's wrong). `WARN` or `SKI
 
 ### 7. Start downloading
 
-Run `ofscraper`, pick **Perform Action(s)** → **Download content from a user**, and choose your creators ([Using Prompts](using-the-scraper/using-prompts/README.md)). Files save under `Data/ofscraper` in your home folder unless you change `save_location` ([Placeholders](getting-started/config-options/file-output-options/customizing-save-path.md)).
+Open **1. Scrape** (key `1`) in the app to pick creators and areas in the **Run Builder** and click **Run** ([Using Prompts](using-the-scraper/using-prompts/README.md)), or run a quick command from your terminal (replace `creator_one` with a username, or use `ALL` for everyone you follow):
+
+```sh
+ofscraper download creator_one
+```
+
+Files save under `Data/ofscraper` in your home folder (`C:\Users\<you>\Data\ofscraper` on Windows, `~/Data/ofscraper` on macOS/Linux) unless you change `save_location` ([Placeholders](getting-started/config-options/file-output-options/customizing-save-path.md)).
 
 ### Something went wrong?
 

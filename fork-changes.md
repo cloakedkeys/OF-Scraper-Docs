@@ -4,7 +4,7 @@ description: What this fork changes compared with upstream OF-Scraper
 
 # Fork Changes
 
-These docs cover **cloakedkeys/OF-Scraper-Community**. Its releases start at **3.15.0**, and this page lists what changed from 3.14.7 through **3.19.0**. Upstream [datawhores/OF-Scraper](https://github.com/datawhores/OF-Scraper) now takes these changes too.
+These docs cover **cloakedkeys/OF-Scraper-Community**. Its releases start at **3.15.0**, and this page lists what changed from 3.14.7 through **3.20.0**. Upstream [datawhores/OF-Scraper](https://github.com/datawhores/OF-Scraper) now takes these changes too.
 
 > ℹ️ **`ofscraper` 3.14.7 and older on PyPI have none of the changes below.** Install `ofscraper-community`, or update `ofscraper`. See [Install](installation/).
 
@@ -35,7 +35,8 @@ These docs cover **cloakedkeys/OF-Scraper-Community**. Its releases start at **3
 * [Settings, scans and labels (3.17.0)](#settings-scans-and-labels-3.17.0)
 * [Fansly links, rate limits and Python (3.17.1)](#fansly-links-rate-limits-and-python-3.17.1)
 * [PostgreSQL, renames and safer logins (3.18.0)](#postgresql-renames-and-safer-logins-3.18.0)
-* [Targeted paid scans, `.nfo`, look-alike filenames, and auth fixes (3.19.0)](#targeted-paid-scans-nfo-look-alike-filenames-and-auth-fixes-3.19.0)
+* [Targeted paid scans, `.nfo`, look-alike filenames, and auth fixes (3.19.0)](#targeted-paid-scans-.nfo-look-alike-filenames-and-auth-fixes-3.19.0)
+* [Full-screen TUI, browser-free livestreams, CLI shortcuts, and smarter ad blocking (3.20.0)](#full-screen-tui-browser-free-livestreams-cli-shortcuts-and-smarter-ad-blocking-3.20.0)
 * [Python](#python)
 * [Version check](#version-check)
 
@@ -235,6 +236,18 @@ See [Docker](installation/docker.md) for details.
 * **Empty duplicate photos & preview fallback:** Zero-byte duplicate copies count as skipped, and `download_options.photo_preview_fallback` (on by default) saves OnlyFans' smaller preview when no full-size copy exists. ([#946](https://github.com/cloakedkeys/OF-Scraper-Community/pull/946))
 * **Fansly manual URLs & Live TUI upgrades:** `ofscraper manual` supports Fansly post and message URLs, and Live TUI adds creator search (`/`), missing/backed-off lookup rows, and persistent removals/explicit targets. ([#924](https://github.com/cloakedkeys/OF-Scraper-Community/pull/924), [#926](https://github.com/cloakedkeys/OF-Scraper-Community/pull/926), [#979](https://github.com/cloakedkeys/OF-Scraper-Community/pull/979))
 * **Auth & prompt fixes:** Browser cookie refresh overwrites expired cookies cleanly, text prompts no longer submit on Space (keeping typed `User-Agent` values intact), and `"Wrong user."` explains why login failed. ([#943](https://github.com/cloakedkeys/OF-Scraper-Community/pull/943), [#949](https://github.com/cloakedkeys/OF-Scraper-Community/pull/949), [#978](https://github.com/cloakedkeys/OF-Scraper-Community/pull/978))
+
+## Full-screen TUI, browser-free livestreams, CLI shortcuts, and smarter ad blocking (3.20.0)
+
+* **New full-screen interactive app:** Running `ofscraper` with no arguments opens a mouse- and keyboard-navigable interface with a visual **Run Builder**, live **Run & Download Monitor**, **Livestream Dashboard**, tabbed **Settings & Auth** editor, and **Tools / Manual URLs** screen. See [Using Prompts](using-the-scraper/using-prompts/README.md).
+* **Browser-free, instant OnlyFans livestreams:** OnlyFans streams join directly and save as MP4 without Playwright/Chromium, and both OnlyFans and Fansly streams are detected immediately. Adds `--live-view` (watch in VLC while recording, or press `v` in the Live TUI), `--live-chat` (OnlyFans chat & tips saved as subtitles and overlaid in VLC), and OnlyFans `--download-new` / `--mark-read` with `--live-watch` (configurable via `live_options.download_new` and `live_options.mark_read` without restarting). See [Livestreams & Live TUI](using-the-scraper/livestreams.md).
+* **Faster startup & smart repeat scans:** Repeat runs skip unchanged OnlyFans areas and unchanged Fansly walls/messages automatically, with a full scan every 7 days (`OFSC_FULL_SCAN_DAYS`; set to `0` to scan everything every run). Startup no longer blocks for 3 seconds on update checks.
+* **Shorter everyday CLI commands:** Pass creators directly (`ofscraper download creator_one`, `ofscraper live creator_one`), save and run presets (`ofscraper run <name>`), use natural ranges (`--date 2026-01-01..2026-01-31`, `--size 10mb..1gb`, `--length 30s..10m`), override settings for one run (`--set key=value`, `--no-nfo`, `--no-block-ads`, `--no-download-bars`), and use grouped subcommands (`ofscraper check posts|messages|stories|paid`, `ofscraper db`). Everyday `--help` is shorter (`--help-all` shows everything).
+* **Log in with your own browser (OnlyFans & Fansly):** Open a temporary window in Chrome, Edge, Brave, Firefox, or Safari (macOS) to capture cookies automatically, with full OnlyFans cookie preservation and automatic fallback to browser-captured signing rules. See [Auth](getting-started/auth.md#log-in-with-your-browser).
+* **Smarter ad blocking & library scanner:** `block_ads` catches cross-promo messages (even without naming another creator), ad-network accounts, and disappearing promos. Adds opt-in `block_sticker_ads` (visual/OCR ad filtering on free images, never paid) and `block_blurred_previews`, plus `ofscraper db scan-ads` to scan existing libraries. See [Download Options](getting-started/config-options/download-options/README.md#block_ads).
+* **Import OF-DL history:** `ofscraper import_ofdl` imports OF-DL download history into OF-Scraper's SQLite databases so existing files aren't re-downloaded.
+* **Per-creator folders & new filters:** `creator_options` in `config.json` sets per-creator `save_location`, `dir_format`, and `file_format`; `--user-list` / `--black-list` now work on Fansly; adds `--self-media-only`, `--restricted any|only|skip`, and `OFSC_CAREFUL=1`.
+* **Better logs & diagnostics:** JSON-lines logs (`OFSC_LOG_FORMAT=json`), log rotation (`OFSC_LOG_MAX_SIZE`), per-run IDs, redacted webhooks/tokens/IPv6 addresses, and `OFSC_INTEGRITY_TOLERANCE` (default 3s). `OFSC_LIVE_CHECK_TIMEOUT` was removed (no longer needed), and `bs4`/`lxml` are no longer installed.
 
 ## Python
 

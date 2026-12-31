@@ -13,6 +13,10 @@ The tables and columns below are what a new `user_data.db` has after `ofscraper.
 
 - [Quick reference](#quick-reference)
 - [`labels`](#labels)
+- [`livestream_goals`](#livestream_goals)
+- [`livestream_tips`](#livestream_tips)
+- [`livestream_viewers`](#livestream_viewers)
+- [`livestreams`](#livestreams)
 - [`medias`](#medias)
 - [`messages`](#messages)
 - [`models`](#models)
@@ -29,6 +33,10 @@ The tables and columns below are what a new `user_data.db` has after `ofscraper.
 | Table | Summary |
 |---|---|
 | [`labels`](#labels) | Links the creator's post labels (collections) to posts.<br>**Unique:** (`post_id`, `label_id`, `model_id`) |
+| [`livestream_goals`](#livestream_goals) | The tip goal of an OnlyFans livestream recorded with `--live-chat`: one row each time the goal or its progress changed.<br>**Unique:** (`stream_id`, `created_at`, `model_id`) |
+| [`livestream_tips`](#livestream_tips) | What was tipped while an OnlyFans livestream was recorded with `--live-chat`.<br>**Unique:** (`stream_id`, `tip_id`, `model_id`) |
+| [`livestream_viewers`](#livestream_viewers) | The number of viewers in each minute of an OnlyFans livestream recorded with `--live-chat`.<br>**Unique:** (`stream_id`, `created_at`, `model_id`) |
+| [`livestreams`](#livestreams) | One row per OnlyFans livestream recorded with `--live` or `--live-watch`.<br>**Unique:** (`stream_id`, `model_id`) |
 | [`medias`](#medias) | One row per media item (image, video, audio) seen in a post, message, story or other area.<br>**Unique:** (`media_id`, `model_id`, `post_id`) |
 | [`messages`](#messages) | One row per direct message seen in the chat with the creator, from either side.<br>**Unique:** (`post_id`, `model_id`) |
 | [`models`](#models) | The creator account ids whose data is stored in this database.<br>**Unique:** (`model_id`) |
@@ -68,6 +76,121 @@ Links the creator's post labels (collections) to posts. One row per (label, post
 
 </details>
 
+## `livestream_goals`
+
+The tip goal of an OnlyFans livestream recorded with `--live-chat`: one row each time the goal or its progress changed.
+
+**Unique:** (`stream_id`, `created_at`, `model_id`)
+
+| Column | Description |
+|---|---|
+| `id` | **Type:** `INTEGER` (PK, not null). Row id (`INTEGER PRIMARY KEY`), internal only. |
+| `stream_id` | **Type:** `INTEGER` (not null). The stream, as in `livestreams`. |
+| `created_at` | **Type:** `TIMESTAMP` (not null). When the change was seen. |
+| `text` | **Type:** `VARCHAR`. What the creator says the goal is for. Can be empty. |
+| `goal` | **Type:** `REAL`. The goal, as OnlyFans gives it (US dollars). `0` once the creator has taken the goal away. |
+| `progress` | **Type:** `REAL`. How much of it had come in. |
+| `model_id` | **Type:** `INTEGER`. The creator account id the row belongs to. |
+
+<details>
+<summary>Write and migration details</summary>
+
+**Written by:** The recorder saves them when the recording ends (`save_livestream_chat` in `ofscraper/db/operations_/livestream_chat.py`).
+
+- **When it's read:** when recording begins and every 30 seconds. A stream without a goal has no rows.
+- **Older databases:** the table is made at the next start, on SQLite and PostgreSQL. Merge Databases, `postgres_import` and `postgres_export` carry the rows.
+- **Deletes:** the app never deletes rows.
+- **Unique key:** `UNIQUE (stream_id, created_at, model_id)`.
+
+</details>
+
+## `livestream_tips`
+
+What was tipped while an OnlyFans livestream was recorded with `--live-chat`.
+
+**Unique:** (`stream_id`, `tip_id`, `model_id`)
+
+| Column | Description |
+|---|---|
+| `id` | **Type:** `INTEGER` (PK, not null). Row id (`INTEGER PRIMARY KEY`), internal only. |
+| `stream_id` | **Type:** `INTEGER` (not null). The stream, as in `livestreams`. |
+| `tip_id` | **Type:** `VARCHAR` (not null). `total:` and the stream's total after it, or OnlyFans' id of a tip its socket told about. |
+| `amount` | **Type:** `REAL`. The amount in US dollars. |
+| `created_at` | **Type:** `TIMESTAMP`. When it was seen. |
+| `model_id` | **Type:** `INTEGER`. The creator account id the row belongs to. |
+
+<details>
+<summary>Write and migration details</summary>
+
+**Written by:** The recorder saves them when the recording ends (`save_livestream_chat` in `ofscraper/db/operations_/livestream_chat.py`).
+
+- **What's in it:** amounts and times only. The stream's total is read every 30 seconds, and a row is what it grew by, so tips close together share one. Who tipped isn't known.
+- **Not everything:** tips sent before recording began are missing, so a total is a minimum. It's also what was paid, before OnlyFans' share.
+- **Older databases:** the table is made at the next start, on SQLite and PostgreSQL. Merge Databases, `postgres_import` and `postgres_export` carry the rows.
+- **Deletes:** the app never deletes rows.
+- **Unique key:** `UNIQUE (stream_id, tip_id, model_id)`.
+
+</details>
+
+## `livestream_viewers`
+
+The number of viewers in each minute of an OnlyFans livestream recorded with `--live-chat`.
+
+**Unique:** (`stream_id`, `created_at`, `model_id`)
+
+| Column | Description |
+|---|---|
+| `id` | **Type:** `INTEGER` (PK, not null). Row id (`INTEGER PRIMARY KEY`), internal only. |
+| `stream_id` | **Type:** `INTEGER` (not null). The stream, as in `livestreams`. |
+| `created_at` | **Type:** `TIMESTAMP` (not null). The start of the minute. |
+| `viewers` | **Type:** `INTEGER`. The most viewers at once in that minute. |
+| `model_id` | **Type:** `INTEGER`. The creator account id the row belongs to. |
+
+<details>
+<summary>Write and migration details</summary>
+
+**Written by:** The recorder saves them when the recording ends (`save_livestream_chat` in `ofscraper/db/operations_/livestream_chat.py`).
+
+- **Missing minutes:** the list of viewers is counted once a minute, and less often when it's longer than 100. At most 1,000 are counted.
+- **Older databases:** the table is made at the next start, on SQLite and PostgreSQL. Merge Databases, `postgres_import` and `postgres_export` carry the rows.
+- **Deletes:** the app never deletes rows.
+- **Unique key:** `UNIQUE (stream_id, created_at, model_id)`.
+
+</details>
+
+## `livestreams`
+
+One row per OnlyFans livestream recorded with `--live` or `--live-watch`.
+
+**Unique:** (`stream_id`, `model_id`)
+
+| Column | Description |
+|---|---|
+| `id` | **Type:** `INTEGER` (PK, not null). Row id (`INTEGER PRIMARY KEY`), internal only. |
+| `stream_id` | **Type:** `INTEGER` (not null). The site stream id. It isn't the id of the post a creator may save the stream as. |
+| `text` | **Type:** `VARCHAR`. The stream's description, cleaned like post text when `sanitize_text` is on. An empty string when there is none. |
+| `price` | **Type:** `INTEGER`. What the stream cost to join (0 when free). |
+| `paid` | **Type:** `INTEGER`. Truthy when the stream could be watched: free, or paid for. |
+| `created_at` | **Type:** `TIMESTAMP`. When the stream started. |
+| `finished_at` | **Type:** `TIMESTAMP`. When the stream ended: OnlyFans' time if it gave one, else when the recording found it over. `NULL` when the recording was stopped first. |
+| `duration` | **Type:** `INTEGER`. How much of the stream was recorded, in seconds, from the recording itself. Shorter than the stream when recording began late or was stopped. |
+| `views_count` | **Type:** `INTEGER`. The last view count OnlyFans gave while the stream was recorded, so up to 5 minutes before its end. `NULL` when it gave none. |
+| `model_id` | **Type:** `INTEGER`. The creator account id the row belongs to. |
+
+<details>
+<summary>Write and migration details</summary>
+
+**Written by:** The recorder (`ofscraper/sites/onlyfans/live.py`) saves a stream's details when its recording ends (`save_livestream` in `ofscraper/db/operations_/livestreams.py`). A stream nothing was recorded of gets no row.
+
+- **Source:** OnlyFans describes a stream only while it's on, so the details are read when recording starts, every 5 minutes while it goes on (for the view count) and once more when it ends.
+- **Recorded again:** a stream recorded in several goes keeps one row, updated each time. A known `finished_at` or `views_count` isn't cleared, and `duration` adds up.
+- **Older databases:** the table is made at the next start, on SQLite and PostgreSQL. Merge Databases, `postgres_import` and `postgres_export` carry the rows.
+- **Fansly:** not saved here; a Fansly recording has its details in the `.json` file next to it.
+- **Deletes:** the app never deletes rows.
+- **Unique key:** `UNIQUE (stream_id, model_id)`.
+
+</details>
+
 ## `medias`
 
 One row per media item (image, video, audio) seen in a post, message, story or other area. It holds the item's API metadata and, once handled, where it was saved and whether it counts as downloaded.
@@ -104,10 +227,12 @@ One row per media item (image, video, audio) seen in a post, message, story or o
 - **New and existing rows:** `(media_id, post_id)` pairs not yet in the table are inserted with API fields only. Pairs already present get their API fields (`link`, `linked`, `api_type`, `media_type`, `preview`, `created_at`, `posted_at`, `duration`, `unlocked`) updated on every scrape, not only in metadata mode.
 - **After a download:** once a file is written, `mark_media_as_downloaded` applies the API fields again and sets `directory`, `filename`, `size`, `downloaded`, `hash` and `skip_permanent`. The callers are `main_download.py`, `alt_download.py` (for DRM), `fansly_stream_download.py` and `downloadmanager._force_download` (for zero-size or known-bad URLs). This update matches on `media_id` and `model_id` only, so every row for that media under the creator is updated. With `--allow-dupes` it also matches on `post_id`, so only the row of the post whose copy was saved changes.
 - **Metadata command:** `commands/metadata/manager.py` uses the same function to set download status and filename from files on disk, without downloading. It starts from the media's current record (`prev_download_media_data`, by `media_id` and `model_id`; with `--allow-dupes`, also `post_id`).
-- **Stray media:** `batch_set_media_downloaded` sets `unlocked=0`. Despite its name, it does not touch `downloaded`. `clean_stray_media` in `post.py` calls it on every scrape for not-yet-downloaded unlocked rows. These are rows whose post was just scraped but whose media id was not returned. The `metadata` command calls it for strays when `mark_stray` is on.
+- **Stray media:** `lock_media_rows` sets `unlocked=0` on the given media in the given post, and only while that row has no download. It does not touch `downloaded`. `clean_stray_media` in `post.py` calls it on every scrape for not-yet-downloaded unlocked rows. These are rows whose post was just scraped but whose media was not returned in that post. The `metadata` command calls it for strays when `mark_stray` is on.
 - **Permanent skips undone:** `unmark_permanent_skips` sets `downloaded` and `skip_permanent` back to `NULL` on rows with `skip_permanent = 1` only. `ofscraper db --unmark-permanent-skips` calls it for the rows it selects, and a `--retry-permanent-skips` run calls it when the script no longer skips a file for good.
 - **Collision recovery:** the offline tool `python -m ofscraper.commands.recover_collisions` sets `downloaded=0` for rows that share one file path, and writes an undo file. It does so in a `user_data.db`, or with `--postgres` in PostgreSQL.
+- **Verify:** the offline tool `ofscraper verify --apply` sets `downloaded=0` for media whose recorded file is missing or empty, and writes an undo file. It does so in a `user_data.db`, or with `--postgres` in PostgreSQL.
 - **Moving a creator's files:** the offline tool `python -m ofscraper.commands.move_creator_files` moves files recorded under another name's folder to the current name's, and sets `directory` in their rows to the new folder. No other column changes. It does so in a `user_data.db`, or with `--postgres` in PostgreSQL.
+- **Renaming to the current formats:** the offline tool `ofscraper rename_to_format` renames a creator's files to the names the current `file_format` and `dir_format` give them, and sets `directory` and `filename` in their rows to match. It writes an undo file. It does so in a `user_data.db` only.
 - **Migration and merge:** migration rebuilds the table once (`rebuild_media_table`). It copies every row into the new table in one transaction before the old table is dropped. The Merge Databases menu copies rows in.
 - **Deletes:** nothing in the app deletes rows.
 - **Unique key:** `UNIQUE (media_id, model_id, post_id)`. There is no `ON CONFLICT` clause. The code reads the existing `(media_id, post_id)` pairs and chooses insert or update itself. Merge dedupes on `(media_id, model_id)` only.
@@ -317,6 +442,7 @@ Flag names:
 - `messages_group_id`: `messages.group_id` column added.
 - `media_skip_permanent`: `medias.skip_permanent` column added.
 - `profiles_seen_at`: `profiles.first_seen_at` and `profiles.last_seen_at` columns added.
+- `stories_highlight_id`: `stories.highlight_id` column added.
 - `stories_model_id`: `stories.model_id` column added.
 - `labels_model_id`: `labels.model_id` column added.
 - `products_model_id`: `products.model_id` column added.
@@ -351,14 +477,16 @@ One row per story or highlight story seen for the creator.
 | `archived` | **Type:** `BOOLEAN`. The archived flag from the API (normally 0). |
 | `created_at` | **Type:** `TIMESTAMP`. The story date. |
 | `model_id` | **Type:** `INTEGER`. The creator account id the row belongs to. |
+| `highlight_id` | **Type:** `INTEGER`. The id of the highlight the story was scraped from, so a highlight's stories can be grouped. A story in several highlights keeps the first one saved. `NULL` for a story seen only in the Stories area, and for rows saved before the column existed; the next highlights scan that sees the story fills it in. |
 
 <details>
 <summary>Write and migration details</summary>
 
 **Written by:** `make_stories_table_changes` (`ofscraper/db/operations_/stories.py`) runs when the Stories or Highlights areas are scraped (`ofscraper/data/posts/post.py`). Manual/url mode and the check command also run it.
 
-- **New and existing rows:** new ids are inserted. Existing rows are updated only under the `metadata` command.
-- **Migration and merge:** migration rebuilds the table once. It copies every row into the new table in one transaction before the old table is dropped. The Merge Databases menu copies rows in.
+- **New and existing rows:** new ids are inserted. Existing rows are updated only under the `metadata` command. On every scan, an existing row whose `highlight_id` is still `NULL` gets the highlight the scan found; the metadata update doesn't change it.
+- **Migration and merge:** `stories_highlight_id` adds `highlight_id` (empty) to older databases. Migration rebuilds the table once. It copies every row into the new table in one transaction before the old table is dropped. The Merge Databases menu copies rows in, `highlight_id` included.
+- **PostgreSQL:** a database made before `highlight_id` gets it when the scraper next starts (`ADDED_COLUMNS` in `ofscraper/db/postgres.py`).
 - **Deletes:** the app never deletes rows.
 - **Unique key:** `UNIQUE (post_id, model_id)`. The application inserts ids that are not already present.
 
@@ -381,4 +509,4 @@ Each creator has one SQLite file, `user_data.db`. It sits in the folder given by
   - All three go through `ofscraper/db/creator_rows.py`. Given a SQLite file while PostgreSQL is on, each says it's working on the file.
   - `scripts/creator_names.py` reads and adds names in PostgreSQL with `--postgres`, and prints a notice on stderr (`sqlite_files_notice`) when given SQLite files while PostgreSQL is on.
   - Merge Databases works on SQLite files only and says so on its screen.
-  - Standalone tools (`stash_sync`, `recover_collisions`, `move_creator_files`, `scripts/creator_names.py`) read `OFSC_DATABASE_URL` only from the environment they are run in, not from scraper env files. See `POSTGRESQL.md`.
+  - Standalone tools (`stash_sync`, `recover_collisions`, `move_creator_files`, `verify`, `rename_to_format`, `scripts/creator_names.py`) read `OFSC_DATABASE_URL` only from the environment they are run in, not from scraper env files. See `POSTGRESQL.md`.

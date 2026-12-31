@@ -43,4 +43,32 @@ Nothing, unless you pass `--unmark-permanent-skips`.
 * Real downloads are never touched.
 * A media's download state is kept on all of its rows, so its rows in other posts change too.
 
-> ℹ️ **Fork:** the read-only behaviour, the working `--post-id` and `--media-id`, and `--unmark-permanent-skips` came in 3.16.6. See [Fork Changes](../fork-changes.md).
+## Scanning existing libraries for ads (3.20.0+)
+
+`ofscraper db scan-ads` scans your already-downloaded library for promotional ad images and blurred previews using the same visual/OCR detection as `block_sticker_ads` and `block_blurred_previews`. By default it only previews what it found and changes nothing:
+
+```sh
+# Preview flagged images in your configured save_location (dry run)
+ofscraper db scan-ads
+
+# Move flagged images into _quarantined_ads/ and mark them skipped in user_data.db
+ofscraper db scan-ads --apply
+```
+
+You can also run it from **5. Tools & Doctor** → **Maintenance Tools** inside the interactive app.
+
+## Importing OF-DL history (3.20.0+)
+
+If you are migrating from OF-DL, `ofscraper db import-ofdl` (or `ofscraper import_ofdl`) copies OF-DL's download history into OF-Scraper's SQLite databases offline so files you already have aren't downloaded again:
+
+```sh
+# Preview what would be imported (dry run)
+ofscraper db import-ofdl "/path/to/OF-DL"
+
+# Apply the import
+ofscraper db import-ofdl "/path/to/OF-DL" --apply
+```
+
+You can also run this from **5. Tools & Doctor** → **Maintenance Tools** in the app. See [IMPORTING_OFDL.md](https://github.com/cloakedkeys/OF-Scraper-Community/blob/main/IMPORTING_OFDL.md) for `--path-map`, `--id`, and moving files into OF-Scraper's naming format afterwards.
+
+> ℹ️ **Fork:** the read-only behaviour, the working `--post-id` and `--media-id`, and `--unmark-permanent-skips` came in 3.16.6; `scan-ads` and `import_ofdl` came in 3.20.0. See [Fork Changes](../fork-changes.md).

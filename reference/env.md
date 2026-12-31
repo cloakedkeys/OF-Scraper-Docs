@@ -43,10 +43,12 @@ The app reads these with `os.getenv` where it uses them, not through `of_env.get
 | Variable | Description |
 |---|---|
 | `DISPLAY` | **Default:** `None` · **Read in:** `ofscraper/classes/table/utils/open_folder.py`.<br>Check table, Linux only: with neither this nor `WAYLAND_DISPLAY` set there's no desktop, so Open Download Folder and `o` show the folder's path instead of running `xdg-open`. |
+| `LOCALAPPDATA` | **Default:** `None` · **Read in:** `ofscraper/utils/sticker_ads.py`.<br>Windows only: checked when locating a per-user Tesseract OCR install for `content_filter_options.block_sticker_ads`. |
 | `OFSC_FANSLY_API_BASE` | **Default:** `f'https://{API_HOST}/api/v1/'` · **Read in:** `ofscraper/sites/fansly/constants.py`.<br>Base URL of the Fansly API that Fansly requests go to. |
 | `OFSC_FANSLY_AUTH_FILE_NAME` | **Default:** `'fansly_auth.json'` · **Read in:** `ofscraper/sites/fansly/constants.py`.<br>Name of the Fansly credentials file in the profile folder. |
-| `STASH_API_KEY` | **Default:** `None` · **Read in:** `ofscraper/commands/stash_sync.py`.<br>`stash_sync` only: the Stash API key, for a Stash with a password. `--api-key` overrides it. |
-| `STASH_URL` | **Default:** `DEFAULT_URL` · **Read in:** `ofscraper/commands/stash_sync.py`.<br>`stash_sync` only: Stash's GraphQL URL. `--url` overrides it. |
+| `OFSC_STATUS_FILE` | **Default:** `None` · **Read in:** `ofscraper/commands/health.py`.<br>Path to the status JSON file written for unattended runs. Unset, it is `status.json` in the active profile folder, or in the config folder for the `--profiles` daemon. A one-off run leaves alone a file a running daemon in another process writes, so `docker compose exec` beside the daemon doesn't replace it. |
+| `STASH_API_KEY` | **Default:** `None` · **Read in:** `ofscraper/commands/stash_sync.py`.<br>`stash_sync`: the Stash API key, for a Stash with a password. `--api-key` overrides it. `ofscraper doctor --online` sends it too. |
+| `STASH_URL` | **Default:** `DEFAULT_URL` · **Read in:** `ofscraper/commands/stash_sync.py`.<br>`stash_sync`: Stash's GraphQL URL. `--url` overrides it. `ofscraper doctor --online` checks Stash only when this is set. |
 | `WAYLAND_DISPLAY` | **Default:** `None` · **Read in:** `ofscraper/classes/table/utils/open_folder.py`.<br>Check table, Linux only: see `DISPLAY`. |
 
 ## Downloads and actions
@@ -84,6 +86,15 @@ Defined in `ofscraper/utils/of_env/values/action/download.py`.
 |---|---|
 | <a id="api_force_key"></a>`API_FORCE_KEY` | **Default:** `False`. Adds the `FORCED_NEW` action to OnlyFans API, download and metadata requests. Currently has no effect: request signing ignores that action. |
 | <a id="verify_all_integrity"></a>`OFSC_VERIFY_ALL_INTEGRITY`<br>Key: `VERIFY_ALL_INTEGRITY` | **Default:** `False`. Default for `download_options.verify_all_integrity` (checks non-DRM video/audio downloads and Fansly streams with `ffprobe`). |
+| <a id="integrity_tolerance"></a>`OFSC_INTEGRITY_TOLERANCE`<br>Key: `INTEGRITY_TOLERANCE` | **Default:** `3.0`. How many seconds a downloaded video or audio file's length may differ from the length the site reports before the file counts as incomplete. [Details](#downloads). |
+| <a id="photo_preview_fallback"></a>`OFSC_PHOTO_PREVIEW_FALLBACK`<br>Key: `PHOTO_PREVIEW_FALLBACK` | **Default:** `True`. Default for `download_options.photo_preview_fallback` (saves OnlyFans' smaller preview of a photo whose full-size file is empty). |
+| <a id="nfo"></a>`OFSC_NFO`<br>Key: `NFO` | **Default:** `False`. Default for `download_options.nfo` (writes an .nfo file next to each downloaded video, for Jellyfin, Kodi and Emby). |
+
+##### `INTEGRITY_TOLERANCE` details
+
+**Environment variable:** `OFSC_INTEGRITY_TOLERANCE` · **Default:** `3.0`
+
+How many seconds a downloaded video or audio file's length may differ from the length the site reports before the file counts as incomplete. Used by every check of the length: DRM downloads always, other files with `download_options.verify_all_integrity`. A negative value counts as 0.
 
 ### Likes
 
@@ -103,7 +114,6 @@ Defined in `ofscraper/utils/of_env/values/action/metadata.py`.
 | Variable / Key | Description |
 |---|---|
 | <a id="quality_unknown_default"></a>`QUALITY_UNKNOWN_DEFAULT` | **Default:** `'source'`. Fallback value for the `{quality}` placeholder when a media item's quality isn't known (such as non-videos or text files). |
-| <a id="alt_force_key"></a>`OFSC_ALT_FORCE_KEY`<br>Key: `ALT_FORCE_KEY` | **Default:** `True`. When on, the `metadata` command signs its request for protected (MPD) media (`commands/metadata/manager.py`). |
 
 ### Output and file handling
 
@@ -115,7 +125,6 @@ Defined in `ofscraper/utils/of_env/values/general.py`.
 |---|---|
 | <a id="supress_outputs"></a>`OFSC_SUPRESS_OUTPUTS`<br>Key: `SUPRESS_OUTPUTS` | **Default:** `['CRITICAL', 'ERROR', 'LOW', 'OFF', 'PROMPT', 'WARNING']`. Output levels (`--output`) at which `lowstdout()` silences standard output. |
 | <a id="show_avatar"></a>`OFSC_SHOW_AVATAR`<br>Key: `SHOW_AVATAR` | **Default:** `True`. Whether to include the creator's avatar URL in scrape headers and summaries. |
-| <a id="show_results_log"></a>`OFSC_SHOW_RESULTS_LOG`<br>Key: `SHOW_RESULTS_LOG` | **Default:** `True`. Whether to print the final run summary log at exit. |
 | <a id="model_price_placeholder"></a>`OFSC_MODEL_PRICE_PLACEHOLDER`<br>Key: `MODEL_PRICE_PLACEHOLDER` | **Default:** `'Unknown_Price'`. Fallback value for price placeholders (`{current_price}`, `{regular_price}`, `{promo_price}`, `{renewal_price}`) when a creator's model isn't loaded. |
 | <a id="deleted_model_placeholder"></a>`OFSC_DELETED_MODEL_PLACEHOLDER`<br>Key: `DELETED_MODEL_PLACEHOLDER` | **Default:** `'modeldeleted'`. Fallback username prefix used for deleted accounts whose real username isn't recorded. |
 | <a id="app_token"></a>`OFSC_APP_TOKEN`<br>Key: `APP_TOKEN` | **Default:** `'33d57ade8c02dbc5a333db99ff9ae26a'`. The OnlyFans `app-token` header value sent on API requests. |
@@ -123,6 +132,7 @@ Defined in `ofscraper/utils/of_env/values/general.py`.
 | <a id="file_count_placeholder"></a>`OFSC_FILE_COUNT_PLACEHOLDER`<br>Key: `FILE_COUNT_PLACEHOLDER` | **Default:** `True`. When on, appends `_<count>` to multi-media filenames when `file_format` doesn't include a unique filename or media ID placeholder. |
 | <a id="filter_self_media"></a>`OFSC_FILTER_SELF_MEDIA`<br>Key: `FILTER_SELF_MEDIA` | **Default:** `True`. Whether to skip the account's own media: the media in messages you sent, and your own profile's media when you scrape it. Set it to False to download them. |
 | <a id="allow_dupe_media"></a>`OFSC_ALLOW_DUPE_MEDIA`<br>Key: `ALLOW_DUPE_MEDIA` | **Default:** `False`. The default for --allow-dupes: download media that is in several posts once for each post. The option overrides it for one run. |
+| <a id="restricted_users"></a>`OFSC_RESTRICTED_USERS`<br>Key: `RESTRICTED_USERS` | **Default:** `'any'`. The default for --restricted: `any` keeps creators you've restricted on OnlyFans, `only` keeps no one else, `skip` leaves them out. The option overrides it for one run. Any other value counts as `any`. |
 
 #### Data Processing and File Handling
 
@@ -133,6 +143,7 @@ Defined in `ofscraper/utils/of_env/values/general.py`.
 | <a id="buf_size"></a>`OFSC_BUF_SIZE`<br>Key: `BUF_SIZE` | **Default:** `1048576`. Read buffer size, in bytes, used when hashing files (including the duplicate check before a download is moved into place). |
 | <a id="skip_unavailable_default"></a>`OFSC_SKIP_UNAVAILABLE_DEFAULT`<br>Key: `SKIP_UNAVAILABLE_DEFAULT` | **Default:** `True`. Default for `advanced_options.skip_unavailable_content`. |
 | <a id="expired_grace_default"></a>`OFSC_EXPIRED_GRACE_DEFAULT`<br>Key: `EXPIRED_GRACE_DEFAULT` | **Default:** `1`. Grace period, in days, after a subscription's expiry during which the creator is still treated as active for filtering and scanning. |
+| <a id="classic_menu"></a>`OFSC_CLASSIC_MENU`<br>Key: `CLASSIC_MENU` | **Default:** `False`. Set to `1`, `true`, `yes` or `on` (any case) to opt out of the interactive Textual TUI workspace and use the classic InquirerPy prompt menus instead. |
 
 ## Config defaults, dates and paths
 
@@ -153,7 +164,7 @@ Defined in `ofscraper/utils/of_env/values/main.py`.
 | <a id="file_size_min_default"></a>`OFSC_FILE_SIZE_MIN_DEFAULT`<br>Key: `FILE_SIZE_MIN_DEFAULT` | **Default:** `0`. Default for `content_filter_options.file_size_min` (minimum file size in bytes; 0 means no limit). |
 | <a id="min_length_default"></a>`OFSC_MIN_LENGTH_DEFAULT`<br>Key: `MIN_LENGTH_DEFAULT` | **Default:** `0`. Default for `content_filter_options.length_min` (minimum video duration in seconds; 0 means no limit). |
 | <a id="max_length_default"></a>`OFSC_MAX_LENGTH_DEFAULT`<br>Key: `MAX_LENGTH_DEFAULT` | **Default:** `0`. Default for `content_filter_options.length_max` (maximum video duration in seconds; 0 means no limit). |
-| <a id="textlength_default"></a>`OFSC_TEXTLENGTH_DEFAULT`<br>Key: `TEXTLENGTH_DEFAULT` | **Default:** `0`. Default for `file_options.textlength` (maximum post text length in filenames; 0 means no limit). |
+| <a id="textlength_default"></a>`OFSC_TEXTLENGTH_DEFAULT`<br>Key: `TEXTLENGTH_DEFAULT` | **Default:** `0`. Default for `file_options.textlength` (maximum post text length in filenames, in letters or words per `TEXT_TYPE_DEFAULT`; 0 means no limit). |
 | <a id="space_replacer_default"></a>`OFSC_SPACE_REPLACER_DEFAULT`<br>Key: `SPACE_REPLACER_DEFAULT` | **Default:** `' '`. Default for `file_options.space_replacer` (character replacing spaces in filename text). |
 | <a id="progress_default"></a>`OFSC_PROGRESS_DEFAULT`<br>Key: `PROGRESS_DEFAULT` | **Default:** `False`. Default for `advanced_options.downloadbars` (whether to show per-file download progress bars). |
 | <a id="save_path_default"></a>`OFSC_SAVE_PATH_DEFAULT`<br>Key: `SAVE_PATH_DEFAULT` | **Default:** `'{home_directory}/Data/ofscraper'`. Default for `file_options.save_location` (root folder for downloads). |
@@ -164,8 +175,10 @@ Defined in `ofscraper/utils/of_env/values/main.py`.
 | <a id="download_sem_default"></a>`OFSC_DOWNLOAD_SEM_DEFAULT`<br>Key: `DOWNLOAD_SEM_DEFAULT` | **Default:** `6`. Default for `performance_options.download_sems` (number of concurrent downloads). |
 | <a id="fansly_stream_segments"></a>`OFSC_FANSLY_STREAM_SEGMENTS`<br>Key: `FANSLY_STREAM_SEGMENTS` | **Default:** `8`. How many files of one Fansly stream (HLS segments, AES-128 keys, DASH segments) are fetched at once before ffmpeg joins them locally (`fansly_stream_download.py`). [Details](#general-defaults). |
 | <a id="silent_rechecks"></a>`OFSC_SILENT_RECHECKS`<br>Key: `SILENT_RECHECKS` | **Default:** `3`. How many times to recheck a Fansly video that was saved without sound because the CDN refused its separate audio track and the direct file had no audio (`download/utils/silent.py`). [Details](#general-defaults). |
+| <a id="full_scan_days"></a>`OFSC_FULL_SCAN_DAYS`<br>Key: `FULL_SCAN_DAYS` | **Default:** `7`. How often, in days, an OnlyFans download run scans a creator's archived posts, streams, pinned posts, stories, labels and highlights in full. [Details](#general-defaults). |
 | <a id="fansly_full_scan_days"></a>`OFSC_FANSLY_FULL_SCAN_DAYS`<br>Key: `FANSLY_FULL_SCAN_DAYS` | **Default:** `7`. How often, in days, a Fansly download run scans a creator's timeline and messages in full. [Details](#general-defaults). |
 | <a id="text_type_default"></a>`OFSC_TEXT_TYPE_DEFAULT`<br>Key: `TEXT_TYPE_DEFAULT` | **Default:** `'letter'`. Default for `file_options.text_type_default` (`letter` or `word`). |
+| <a id="forbidden_characters_default"></a>`OFSC_FORBIDDEN_CHARACTERS_DEFAULT`<br>Key: `FORBIDDEN_CHARACTERS_DEFAULT` | **Default:** `'remove'`. Default for `file_options.forbidden_characters` (`remove` drops the characters a Windows file name can't hold; `replace` puts a look-alike in each one's place). |
 | <a id="truncation_default"></a>`OFSC_TRUNCATION_DEFAULT`<br>Key: `TRUNCATION_DEFAULT` | **Default:** `True`. Default for `file_options.truncation_default` (whether long file paths are shortened to fit OS limits). |
 | <a id="filename_collision_default"></a>`OFSC_FILENAME_COLLISION_DEFAULT`<br>Key: `FILENAME_COLLISION_DEFAULT` | **Default:** `'media_id'`. What to do when a download's path is already taken by a different media. "media_id" appends _<media_id>; "overwrite" keeps the old behaviour (one file replaces the other). |
 | <a id="max_count_default"></a>`OFSC_MAX_COUNT_DEFAULT`<br>Key: `MAX_COUNT_DEFAULT` | **Default:** `0`. Default for `download_options.max_post_count` (maximum media items to process per creator; 0 means no limit). |
@@ -179,12 +192,14 @@ Defined in `ofscraper/utils/of_env/values/main.py`.
 | <a id="hashed_default"></a>`OFSC_HASHED_DEFAULT`<br>Key: `HASHED_DEFAULT` | **Default:** `None`. Default for `advanced_options.remove_hash_match` (`true`, `false` or `None`). |
 | <a id="blocked_ads_default"></a>`OFSC_BLOCKED_ADS_DEFAULT`<br>Key: `BLOCKED_ADS_DEFAULT` | **Default:** `False`. Default for `content_filter_options.block_ads` (whether posts matching the ad regex are skipped). |
 | <a id="default_log_level"></a>`OFSC_DEFAULT_LOG_LEVEL`<br>Key: `DEFAULT_LOG_LEVEL` | **Default:** `'DEBUG'`. Default log file level when `--log` isn't given. |
+| <a id="log_format"></a>`OFSC_LOG_FORMAT`<br>Key: `LOG_FORMAT` | **Default:** `'text'`. `text`, or `json` for a log file with one JSON object per line, for tools that read it. Its fields are `time`, `run`, `profile`, `pid`, `level`, `logger`, `module`, `function`, `line` and `message`. |
+| <a id="log_max_size"></a>`OFSC_LOG_MAX_SIZE`<br>Key: `LOG_MAX_SIZE` | **Default:** `'0'`. The size at which the log goes on in a new file (`<name>.2.log`, then `<name>.3.log`), such as `50MB`. `0` means no limit. |
 | <a id="include_labels_all"></a>`OFSC_INCLUDE_LABELS_ALL`<br>Key: `INCLUDE_LABELS_ALL` | **Default:** `False`. When on, `--posts all` (and `--download-area all` / `--like-area all`) also includes the Labels area. |
 | <a id="labels_concurrency"></a>`OFSC_LABELS_CONCURRENCY`<br>Key: `LABELS_CONCURRENCY` | **Default:** `2`. How many labels are paged at the same time. |
-| <a id="discord_async"></a>`OFSC_DISCORD_ASYNC`<br>Key: `DISCORD_ASYNC` | **Default:** `False`. When on, sends Discord webhook log messages asynchronously instead of synchronously. |
 | <a id="use_wiv_cache_key"></a>`OFSC_USE_WIV_CACHE_KEY`<br>Key: `USE_WIV_CACHE_KEY` | **Default:** `True`. Whether to cache Widevine decryption keys by PSSH (`keyhelpers.py`). |
 | <a id="after_action_script_default"></a>`OFSC_AFTER_ACTION_SCRIPT_DEFAULT`<br>Key: `AFTER_ACTION_SCRIPT_DEFAULT` | **Default:** `None`. Default for `script_options.after_action_script`. |
 | <a id="post_script_default"></a>`OFSC_POST_SCRIPT_DEFAULT`<br>Key: `POST_SCRIPT_DEFAULT` | **Default:** `None`. Default for `script_options.post_script`. |
+| <a id="alert_script_default"></a>`OFSC_ALERT_SCRIPT_DEFAULT`<br>Key: `ALERT_SCRIPT_DEFAULT` | **Default:** `None`. Default for `script_options.alert_script`. |
 | <a id="skip_download_script_default"></a>`OFSC_SKIP_DOWNLOAD_SCRIPT_DEFAULT`<br>Key: `SKIP_DOWNLOAD_SCRIPT_DEFAULT` | **Default:** `None`. Default for `script_options.skip_download_script`. |
 | <a id="after_download_script_default"></a>`OFSC_AFTER_DOWNLOAD_SCRIPT_DEFAULT`<br>Key: `AFTER_DOWNLOAD_SCRIPT_DEFAULT` | **Default:** `None`. Default for `script_options.after_download_script`. |
 | <a id="naming_script_default"></a>`OFSC_NAMING_SCRIPT_DEFAULT`<br>Key: `NAMING_SCRIPT_DEFAULT` | **Default:** `None`. Default for `script_options.naming_script`. |
@@ -201,6 +216,12 @@ How many files of one Fansly stream (HLS segments, AES-128 keys, DASH segments) 
 **Environment variable:** `OFSC_SILENT_RECHECKS` · **Default:** `3`
 
 How many times to recheck a Fansly video that was saved without sound because the CDN refused its separate audio track and the direct file had no audio (`download/utils/silent.py`). Each check fetches the audio playlist and its first segment with fresh links, once at the end of the run that saved it and once on each later download run for that creator that includes videos. If the audio succeeds, the video is downloaded again and replaces the silent file once it passes checks. After this many refused checks, the video is kept as is. Checks that fail for other reasons (network, rate limit) don't count. 0 turns rechecks off.
+
+##### `FULL_SCAN_DAYS` details
+
+**Environment variable:** `OFSC_FULL_SCAN_DAYS` · **Default:** `7`
+
+How often, in days, an OnlyFans download run scans a creator's archived posts, streams, pinned posts, stories, labels and highlights in full. Between full scans, a run leaves out the ones whose counts on OnlyFans are the same as at the last scan, and says so in the log. The counts miss some changes, such as one post swapped for another, so this is the longest such a change can be missed. A creator with media left to download, `--after`, `--force-all` and `advanced_options.incremental_downloads` off scan everything. 0 scans in full every time (`ofscraper/data/api/common/unchanged.py`).
 
 ##### `FANSLY_FULL_SCAN_DAYS` details
 
@@ -220,7 +241,7 @@ How often, in days, a Fansly download run scans a creator's timeline and message
 
 | Variable / Key | Description |
 |---|---|
-| <a id="response_type_default"></a>`OFSC_RESPONSE_TYPE_DEFAULT`<br>Key: `RESPONSE_TYPE_DEFAULT` | **Default:** a dict of 9 entries (see the source). Default for the `responsetype` map in `config.json` (accepts a JSON object via `OFSC_RESPONSE_TYPE_DEFAULT`). |
+| <a id="response_type_default"></a>`OFSC_RESPONSE_TYPE_DEFAULT`<br>Key: `RESPONSE_TYPE_DEFAULT` | **Default:** a dict of 9 entries (see the source). Default for the `responsetype` map in `config.json`. `OFSC_RESPONSE_TYPE_DEFAULT` can replace it with a JSON object. |
 | <a id="filter_default"></a>`OFSC_FILTER_DEFAULT`<br>Key: `FILTER_DEFAULT` | **Default:** `['Images', 'Audios', 'Videos']`. Default for `download_options.filter` (media types to download; accepts a comma-separated list via `OFSC_FILTER_DEFAULT`). |
 | <a id="ssl_validation_default"></a>`OFSC_SSL_VALIDATION_DEFAULT`<br>Key: `SSL_VALIDATION_DEFAULT` | **Default:** `'custom'`. The default for `advanced_options.ssl_verify`, used when the config has no usable value. |
 
@@ -306,8 +327,8 @@ Defined in `ofscraper/utils/of_env/values/path/length.py`.
 | Variable / Key | Description |
 |---|---|
 | <a id="max_text_length"></a>`OFSC_MAX_TEXT_LENGTH`<br>Key: `MAX_TEXT_LENGTH` | **Default:** `70`. Wrap width, in characters, when writing downloaded post text files. |
-| <a id="windows_max_path_bytes"></a>`OFSC_WINDOWS_MAX_PATH_BYTES`<br>Key: `WINDOWS_MAX_PATH_BYTES` | **Default:** `530`. Maximum full path length, in bytes, before truncation on Windows. |
-| <a id="mac_max_path"></a>`OFSC_MAC_MAX_PATH`<br>Key: `MAC_MAX_PATH` | **Default:** `255`. Maximum full path length, in characters, before truncation on macOS. |
+| <a id="windows_max_path_bytes"></a>`OFSC_WINDOWS_MAX_PATH_BYTES`<br>Key: `WINDOWS_MAX_PATH_BYTES` | **Default:** `518`. Maximum full path length, in bytes, before truncation on Windows (2 bytes a UTF-16 unit, 4 for an emoji; 518 is MAX_PATH's 259 units). |
+| <a id="mac_max_path"></a>`OFSC_MAC_MAX_PATH`<br>Key: `MAC_MAX_PATH` | **Default:** `255`. Maximum file name length, in bytes of UTF-8, before truncation on macOS; a name must also fit in this many UTF-16 units decomposed (NFD), as HFS+ counts. The folder's length isn't counted. |
 | <a id="linux_max_file_name_bytes"></a>`OFSC_LINUX_MAX_FILE_NAME_BYTES`<br>Key: `LINUX_MAX_FILE_NAME_BYTES` | **Default:** `254`. Maximum filename length, in bytes, before truncation on Linux. |
 
 ### Character sizes
@@ -316,11 +337,9 @@ Defined in `ofscraper/utils/of_env/values/path/bytes.py`.
 
 | Variable / Key | Description |
 |---|---|
-| <a id="normal_char_size_windows"></a>`NORMAL_CHAR_SIZE_WINDOWS` | **Default:** `2`. Estimated byte size per ASCII character when measuring path length on Windows (used when `UTF` is unset). |
-| <a id="special_char_size_windows"></a>`SPECIAL_CHAR_SIZE_WINDOWS` | **Default:** `4`. Estimated byte size per non-ASCII character when measuring path length on Windows (used when `UTF` is unset). |
 | <a id="special_char_size_unix"></a>`SPECIAL_CHAR_SIZE_UNIX` | **Default:** `4`. Estimated byte size per non-ASCII character when measuring path length on Unix-like systems (used when `UTF` is unset). |
 | <a id="normal_char_size_unix"></a>`NORMAL_CHAR_SIZE_UNIX` | **Default:** `2`. Estimated byte size per ASCII character when measuring path length on Unix-like systems (used when `UTF` is unset). |
-| <a id="utf"></a>`UTF` | **Default:** `None`. Encoding name (for example `utf-8`) used to measure exact path byte length instead of the `*_CHAR_SIZE_*` estimates. |
+| <a id="utf"></a>`UTF` | **Default:** `None`. Encoding name (for example `utf-8`) used to measure exact path byte length on Linux, instead of the `*_CHAR_SIZE_UNIX` estimates. Not used on Windows, where path length is always counted in UTF-16 units. |
 
 ## Network, retries and rate limits
 
@@ -353,7 +372,13 @@ Longest wait for the next piece of a response (seconds), for requests that don't
 
 | Variable / Key | Description |
 |---|---|
-| <a id="proxy"></a>`OFSC_PROXY`<br>Key: `PROXY` | **Default:** `None`. Proxy URL for all HTTP sessions (`http://` or `https://` only; SOCKS isn't supported). When unset, most requests use no proxy, but some still follow `HTTP_PROXY`/`HTTPS_PROXY` from the environment. |
+| <a id="proxy"></a>`OFSC_PROXY`<br>Key: `PROXY` | **Default:** `None`. Proxy URL for all HTTP sessions (`http://` or `https://` only; SOCKS isn't supported). [Details](#connections-proxies-and-concurrency). |
+
+##### `PROXY` details
+
+**Environment variable:** `OFSC_PROXY` · **Default:** `None`
+
+Proxy URL for all HTTP sessions (`http://` or `https://` only; SOCKS isn't supported). When unset, requests use the system's proxy, if there is one: `HTTP_PROXY`/`HTTPS_PROXY` from the environment, or the one set in Windows or macOS. Hosts in `NO_PROXY` or the system's exceptions are connected to directly, and a SOCKS proxy isn't used. Recording livestreams uses only this setting. Fansly livestream recording sends it to ffmpeg, which takes only `http://` proxies; with any other value set, Fansly livestreams aren't recorded.
 
 #### Chunking
 
@@ -412,14 +437,37 @@ Defined in `ofscraper/utils/of_env/values/req/api.py`.
 | <a id="reasonable_max_page"></a>`OFSC_REASONABLE_MAX_PAGE`<br>Key: `REASONABLE_MAX_PAGE` | **Default:** `50`. Target maximum number of concurrent pagination tasks for non-message areas. |
 | <a id="min_page_post_count"></a>`OFSC_MIN_PAGE_POST_COUNT`<br>Key: `MIN_PAGE_POST_COUNT` | **Default:** `50`. Minimum number of items per pagination task, to avoid spawning many workers for small accounts. |
 | <a id="reasonable_max_page_messages"></a>`OFSC_REASONABLE_MAX_PAGE_MESSAGES`<br>Key: `REASONABLE_MAX_PAGE_MESSAGES` | **Default:** `80`. Target maximum number of concurrent pagination tasks for messages. |
+| <a id="careful"></a>`OFSC_CAREFUL`<br>Key: `CAREFUL` | **Default:** `False`. Slows the scraper's traffic down: fewer requests at once, a longer gap between them, one page at a time, and at most 2 downloads at once. [Details](#api-limits-and-retries). |
+| <a id="browser_headers"></a>`OFSC_BROWSER_HEADERS`<br>Key: `BROWSER_HEADERS` | **Default:** `False`. Experimental. [Details](#api-limits-and-retries). |
+| <a id="browser_language"></a>`OFSC_BROWSER_LANGUAGE`<br>Key: `BROWSER_LANGUAGE` | **Default:** `'en-US,en;q=0.9'`. The `accept-language` header sent with `BROWSER_HEADERS`. Set it to what your browser sends. |
+
+##### `CAREFUL` details
+
+**Environment variable:** `OFSC_CAREFUL` · **Default:** `False`
+
+Slows the scraper's traffic down: fewer requests at once, a longer gap between them, one page at a time, and at most 2 downloads at once. Whether this makes an account verification prompt less likely isn't known. It changes the defaults of `API_REQ_SEM_MAX` (2), `REASONABLE_MAX_PAGE` and `REASONABLE_MAX_PAGE_MESSAGES` (1), `SESSION_MIN_SLEEP` (3) and `RATE_LIMIT_NUM_TRIES` (3); one you set yourself keeps your value. Scans take noticeably longer.
+
+##### `BROWSER_HEADERS` details
+
+**Environment variable:** `OFSC_BROWSER_HEADERS` · **Default:** `False`
+
+Experimental. Sends OnlyFans the extra headers Chrome, Edge or Firefox sends (`accept-language`, `sec-fetch-*`, `x-of-rev`, `sec-ch-ua*` for Chrome and Edge, and `origin` when something is changed), chosen by the user agent in `auth.json`. Does nothing with another browser's user agent. The connection itself still doesn't look like a browser's.
 
 #### API Request Parameters
 
 | Variable / Key | Description |
 |---|---|
 | <a id="api_timeout_per_task"></a>`OFSC_API_TIMEOUT_PER_TASK`<br>Key: `API_TIMEOUT_PER_TASK` | **Default:** `500`. Total timeout, in seconds, for each API session request in main scraper and metadata runs. |
+| <a id="browser_transport"></a>`OFSC_BROWSER_TRANSPORT`<br>Key: `BROWSER_TRANSPORT` | **Default:** `False`. Experimental. Uses `curl_cffi` to impersonate the TLS ClientHello (JA3/JA4, GREASE, ALPN) and HTTP/2 fingerprint of the browser named by `user_agent` in `auth.json` instead of aiohttp/httpx. |
 | <a id="api_req_sem_max"></a>`OFSC_API_REQ_SEM_MAX`<br>Key: `API_REQ_SEM_MAX` | **Default:** `12`. Maximum concurrent API requests in main scraper and metadata runs. |
 | <a id="api_req_check_max"></a>`OFSC_API_REQ_CHECK_MAX`<br>Key: `API_REQ_CHECK_MAX` | **Default:** `12`. Maximum concurrent API requests in check (`*_check`) and `manual` modes. |
+| <a id="media_only_scan"></a>`OFSC_MEDIA_ONLY_SCAN`<br>Key: `MEDIA_ONLY_SCAN` | **Default:** `False`. Opt-in faster OnlyFans timeline and message scans using media-only endpoints (`/posts/medias` and `/chats/{id}/media/`), skipping text-only posts and messages. [Details](#api-limits-and-retries). |
+
+##### `MEDIA_ONLY_SCAN` details
+
+**Environment variable:** `OFSC_MEDIA_ONLY_SCAN` · **Default:** `False`
+
+Opt-in faster OnlyFans timeline and message scans using media-only endpoints (`/posts/medias` and `/chats/{id}/media/`), skipping text-only posts and messages. Ignored when saving text (`--text` or `--text-only`); skips deleted-post/message flagging so saved text-only rows stay intact.
 
 ### Authentication
 
@@ -446,6 +494,17 @@ Defined in `ofscraper/utils/of_env/values/req/git.py`.
 | <a id="git_min_wait"></a>`OFSC_GIT_MIN_WAIT`<br>Key: `GIT_MIN_WAIT` | **Default:** `1.0`. Minimum wait, in seconds, before retrying a dynamic-rules download. |
 | <a id="git_max_wait"></a>`OFSC_GIT_MAX_WAIT`<br>Key: `GIT_MAX_WAIT` | **Default:** `5.0`. Maximum wait, in seconds, before retrying a dynamic-rules download. |
 | <a id="git_num_tries"></a>`OFSC_GIT_NUM_TRIES`<br>Key: `GIT_NUM_TRIES` | **Default:** `3`. Maximum number of attempts when downloading dynamic signing rules. |
+
+### Livestream polling and recording
+
+Defined in `ofscraper/utils/of_env/values/req/live.py`.
+
+| Variable / Key | Description |
+|---|---|
+| <a id="live_check_concurrency"></a>`OFSC_LIVE_CHECK_CONCURRENCY`<br>Key: `LIVE_CHECK_CONCURRENCY` | **Default:** `5`. Maximum simultaneous per-creator status checks during `--live` / `--live-watch` polling. |
+| <a id="live_individual_max"></a>`OFSC_LIVE_INDIVIDUAL_MAX`<br>Key: `LIVE_INDIVIDUAL_MAX` | **Default:** `10`. Most OnlyFans creators chosen with `-u` that each `--live` / `--live-watch` check asks one by one; with more, a check reads the subscription list instead and asks this many of the chosen creators missing from it, taking turns. |
+| <a id="live_jitter"></a>`OFSC_LIVE_JITTER`<br>Key: `LIVE_JITTER` | **Default:** `10.0`. Maximum random jitter in seconds added to the `--live-watch` polling interval. The `--live-jitter` option overrides it for one run. |
+| <a id="live_max_failures"></a>`OFSC_LIVE_MAX_FAILURES`<br>Key: `LIVE_MAX_FAILURES` | **Default:** `3`. Consecutive failed stream-recovery attempts before stopping a Fansly recording. |
 
 ## DRM, CDM and Discord
 
@@ -540,17 +599,32 @@ Defined in `ofscraper/utils/of_env/values/system.py`.
 | <a id="skip_download_script_subprocess_level"></a>`OFSC_SKIP_DOWNLOAD_SCRIPT_SUBPROCESS_LEVEL`<br>Key: `SKIP_DOWNLOAD_SCRIPT_SUBPROCESS_LEVEL` | **Default:** `10`. Log level for the output of this subprocess (the user script, ffmpeg or ffprobe named in the key). 0 turns that output off. |
 | <a id="after_download_script_subprocess_level"></a>`OFSC_AFTER_DOWNLOAD_SCRIPT_SUBPROCESS_LEVEL`<br>Key: `AFTER_DOWNLOAD_SCRIPT_SUBPROCESS_LEVEL` | **Default:** `10`. Log level for the output of this subprocess (the user script, ffmpeg or ffprobe named in the key). 0 turns that output off. |
 | <a id="final_script_subprocess_level"></a>`OFSC_FINAL_SCRIPT_SUBPROCESS_LEVEL`<br>Key: `FINAL_SCRIPT_SUBPROCESS_LEVEL` | **Default:** `10`. Log level for the output of this subprocess (the user script, ffmpeg or ffprobe named in the key). 0 turns that output off. |
+| <a id="script_output_subprocess"></a>`OFSC_SCRIPT_OUTPUT_SUBPROCESS`<br>Key: `SCRIPT_OUTPUT_SUBPROCESS` | **Default:** `False`. Whether a user script's stdout and stderr are logged after it runs successfully (`ofscraper/scripts/runner.py`). A failed script's output is always logged at DEBUG. |
+| <a id="script_output_subprocess_level"></a>`OFSC_SCRIPT_OUTPUT_SUBPROCESS_LEVEL`<br>Key: `SCRIPT_OUTPUT_SUBPROCESS_LEVEL` | **Default:** `10`. Log level for that output when `OFSC_SCRIPT_OUTPUT_SUBPROCESS` is on, as a number (10 DEBUG, 20 INFO, 30 WARNING). |
 | <a id="log_subprocess_level"></a>`OFSC_LOG_SUBPROCESS_LEVEL`, `OFSC_LOG_SUBPROCESS_LEVELL`<br>Key: `LOG_SUBPROCESS_LEVEL` | **Default:** `10`. Log level for subprocess output that has no more specific setting. `OFSC_LOG_SUBPROCESS_LEVELL` is the old misspelled name, and it is still read. |
 | <a id="ffmpeg_subprocess_level"></a>`OFSC_FFMPEG_SUBPROCESS_LEVEL`<br>Key: `FFMPEG_SUBPROCESS_LEVEL` | **Default:** `10`. Log level for the output of this subprocess (the user script, ffmpeg or ffprobe named in the key). 0 turns that output off. |
 | <a id="ffprobe_subprocess_level"></a>`OFSC_FFPROBE_SUBPROCESS_LEVEL`<br>Key: `FFPROBE_SUBPROCESS_LEVEL` | **Default:** `10`. Log level for the output of this subprocess (the user script, ffmpeg or ffprobe named in the key). 0 turns that output off. |
 | <a id="ofsc_database_url"></a>`OFSC_DATABASE_URL` | **Default:** `''`. A PostgreSQL connection URL, such as postgresql://user:password@host:5432/database. [Details](#subprocess-log-levels-and-free-space-check). |
-| <a id="disk_space_check_path"></a>`OFSC_DISK_SPACE_CHECK_PATH`<br>Key: `DISK_SPACE_CHECK_PATH` | **Default:** `'/'`. The path whose disk free space is compared with `download_options.system_free_min` (`ofscraper/utils/system/free.py`). It is not the save location unless you set it to be. |
+| <a id="install_extras"></a>`OFSC_INSTALL_EXTRAS`<br>Key: `INSTALL_EXTRAS` | **Default:** `True`. Whether a feature that needs an optional extra installs it the first time it's used: the PostgreSQL driver when `OFSC_DATABASE_URL` is set on a system it isn't installed with by default. [Details](#subprocess-log-levels-and-free-space-check). |
+| <a id="disk_space_check_path"></a>`OFSC_DISK_SPACE_CHECK_PATH`<br>Key: `DISK_SPACE_CHECK_PATH` | **Default:** `''`. The path whose disk free space is compared with `download_options.system_free_min` (`ofscraper/utils/system/free.py`). [Details](#subprocess-log-levels-and-free-space-check). |
 
 ##### `OFSC_DATABASE_URL` details
 
 **Environment variable:** `OFSC_DATABASE_URL` · **Default:** `''`
 
-A PostgreSQL connection URL, such as postgresql://user:password@host:5432/database. Empty (the default) keeps one SQLite file per creator. With a URL, every creator's rows are kept in that PostgreSQL database instead; this needs the optional driver (the `postgres` extra, included in the Docker image).
+A PostgreSQL connection URL, such as postgresql://user:password@host:5432/database. Empty (the default) keeps one SQLite file per creator. With a URL, every creator's rows are kept in that PostgreSQL database instead; this needs the PostgreSQL driver (psycopg), which is installed with OF-Scraper on macOS, 64-bit Windows and 64-bit Linux (x86_64, aarch64, ppc64le, riscv64) and is in the Docker image. Elsewhere, the first run with a URL offers to install it (`OFSC_INSTALL_EXTRAS`), or install the `postgres` extra.
+
+##### `INSTALL_EXTRAS` details
+
+**Environment variable:** `OFSC_INSTALL_EXTRAS` · **Default:** `True`
+
+Whether a feature that needs an optional extra installs it the first time it's used: the PostgreSQL driver when `OFSC_DATABASE_URL` is set on a system it isn't installed with by default. It asks first, and only at a terminal: the daemon, runs without a terminal (cron, services) and root under sudo are given the install command instead. They go into the Python running OF-Scraper, with pip, or with uv when that Python has no pip, using `OFSC_PROXY` when set. When False, or when the install is declined or fails, the feature stops and says how to install the extra. The standalone download never installs anything.
+
+##### `DISK_SPACE_CHECK_PATH` details
+
+**Environment variable:** `OFSC_DISK_SPACE_CHECK_PATH` · **Default:** `''`
+
+The path whose disk free space is compared with `download_options.system_free_min` (`ofscraper/utils/system/free.py`). Empty (the default) measures the disk that holds `save_location` (for each download, the disk of the folder it's saved under, which a `type_options` or `creator_options` entry can set), at its nearest existing folder if it doesn't exist yet. Set it to check a different disk.
 
 ### Menu choices
 
@@ -560,7 +634,7 @@ Defined in `ofscraper/utils/of_env/values/prompts.py`.
 
 | Variable / Key | Description |
 |---|---|
-| <a id="mainpromptchoices"></a>`mainPromptChoices`<br>*(bare key only)* | **Default:** a dict of 6 entries (see the source). Menu entries of the interactive main menu. Not read from the environment. |
+| <a id="mainpromptchoices"></a>`mainPromptChoices`<br>*(bare key only)* | **Default:** a dict of 7 entries (see the source). Menu entries of the interactive main menu. Not read from the environment. |
 
 #### Config Prompt Choices
 

@@ -16,7 +16,8 @@ Since 3.16.0 OF-Scraper can download from Fansly as well as OnlyFans. A run uses
 * **Labels** (`-o labels`, `labels+`, `labels*`): each tab on a creator's profile is a label. The main "Posts" tab is the whole timeline, so it's skipped. Labels are recorded in the database; add `{label}` to `dir_format` for a folder per tab.
 * Other areas (pinned, archived, stories, highlights, streams, profile) are skipped with a log line.
 * **Videos** download in the largest version available, whether Fansly serves them as a direct file, an alternate copy, HLS or DASH. Streamed videos need ffmpeg.
-* **Livestream recording** with ffmpeg (see below).
+* **Lists:** `--user-list` and `--black-list` work with your Fansly lists (as of 3.20.0).
+* **Livestream recording** with ffmpeg and instant stream detection (see below).
 
 `-u` names match in any case, and an all-digit `-u` or `-eu` value also matches an account id. This applies to `--live` too.
 
@@ -30,7 +31,7 @@ HLS stream videos are fetched several segments at a time, then joined by ffmpeg 
 * **A stopped stream download resumes.** Fetched segments are kept in a hidden `.<part name>.segments` folder beside the part file, and the next run fetches only the missing ones. If the stream or quality changed, it starts over. With `--no-auto-resume` or `auto_resume: false`, nothing is kept.
 * Plain HLS, AES-128 encrypted HLS, HLS byte ranges and unprotected static DASH use this downloader. Live HLS, other encryption methods, and protected, live or multi-period DASH go to ffmpeg alone and don't resume.
 
-Fansly media are saved under `<save_location>/Fansly` by default (unless your template already uses `{sitename}` — see [Site folders (`{sitename}` and `site.json`)](getting-started/config-options/file-output-options/customizing-save-path.md#site-folders-sitename-and-sitejson)), and each creator's `user_data.db` for Fansly is kept apart from the OnlyFans one.
+Fansly media are saved under `<save_location>/Fansly` by default (unless your template already uses `{sitename}` — see [Site folders (`{sitename}` and `site.json`)](getting-started/config-options/file-output-options/customizing-save-path.md#site-folders-sitename-and-site.json)), and each creator's `user_data.db` for Fansly is kept apart from the OnlyFans one.
 
 ***
 
@@ -42,13 +43,17 @@ A profile belongs to one site. The site is chosen in this order:
 2. `site.json` in the profile folder
 3. OnlyFans, if neither is set
 
-### For one run
+### In the interactive app
+
+Press `s` (or click **Switch Site**) on the Home screen or in **6. Settings & Auth** → **Auth & Profiles**. You can switch to **Fansly** for the current session only, or save it as the profile's default (`site.json`).
+
+### For one command-line run
 
 ```sh
 ofscraper --site fansly
 ```
 
-### For a profile
+### Manually for a profile
 
 Create `site.json` in the profile folder (`~/.config/ofscraper/main_profile/` by default) with:
 
@@ -84,7 +89,15 @@ Fansly credentials are kept in `fansly_auth.json` in the profile folder, not in 
 
 `device_id` and `device_id_fetched_at` are filled in by the program. You don't need to set them.
 
-### Getting the token
+### Log in with your browser (3.20.0+)
+
+The easiest way to set up Fansly auth is **Browser Login**:
+
+1. Run `ofscraper --site fansly` (or run `ofscraper` and press `s` to switch to **Fansly**).
+2. Open **6. Settings & Auth** (key `6`) → **Auth & Profiles** → **Browser Login**.
+3. Pick an installed browser, log in to Fansly, and close the browser window. OF-Scraper saves `fansly_auth.json` automatically (the top bar updates to **Auth: Configured**, and you can click **Test Connection** to verify).
+
+### Getting the token manually
 
 1. Log in to fansly.com in your browser and open the developer tools (see [Auth](getting-started/auth.md) for the keys).
 2. Go to `Application`, then `Local Storage`, then `session_active_session`, and copy the value of `token`.\
