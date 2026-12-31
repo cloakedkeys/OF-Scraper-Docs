@@ -8,14 +8,29 @@ This method is recommended for its reliability and independence from third-party
 
 #### Before you start
 
-You don't need a real Android phone. You can use the free virtual Android phone (emulator) built into [Android Studio](https://developer.android.com/studio) on Windows, macOS, or Linux. Pick these options when setting it up to avoid the most common problems:
+You don't need a real Android phone. You can use the free virtual Android phone (emulator) built into [Android Studio](https://developer.android.com/studio) on Windows, macOS, or Linux.
+
+> ℹ️ **The Android version below is for the virtual phone (AVD), not the Android SDK platform that Android Studio's setup wizard installs.** The setup wizard only offers the newest platform (for example Android 17 / API 37) and may not let you uncheck it. Leave it checked and continue — you install Android 12 or 13 afterward for the virtual phone. You do not need an older Android Studio build.
+
+Pick these options when you create the virtual phone to avoid the most common problems:
 
 | Setting | What to pick | Why |
 | --- | --- | --- |
-| Android version | **Android 12 or 13** (API 31 or 33) | Android Studio often suggests the newest version first, but KeyDive doesn't support Android 17 (API 37) yet. |
+| Virtual phone's Android version | **Android 12 or 13** (API 31 or 33) | Android Studio often suggests the newest version first when creating a device, but KeyDive doesn't support Android 17 (API 37) yet. |
 | System image | **Google APIs** (not **Google Play**) | KeyDive needs extra system access (root) to read the keys, which Google Play images block. |
 | Processor type | `arm64-v8a` on Apple Silicon Macs (M1, M2, M3, M4…), or `x86_64` on Intel Macs and most PCs | Picking the wrong type makes the virtual phone very slow or fail to start. Download the matching `frida-server` file for the same type. |
 | Key tool | **Only KeyDive**, in its own Python folder (virtual environment) | Older tools like `dumper` (`dump_keys.py`) install conflicting helper packages (`protobuf`) that break KeyDive. |
+
+##### Create the virtual phone with Android 12 or 13
+
+1. Install Android Studio. If its setup wizard offers only the newest Android platform and won't let you uncheck it, leave it as is and continue.
+2. Open **More Actions → SDK Manager** on the welcome screen (or **Tools → SDK Manager** inside a project).
+3. On **SDK Platforms**, tick **Show Package Details**.
+4. Tick **Android 13.0 (Tiramisu) — API 33** or **Android 12.0 — API 31**, then tick the **Google APIs** system image under it: `x86_64` on most PCs and Intel Macs, or `arm64-v8a` on Apple Silicon Macs. Don't pick **Google Play**.
+5. Click **Apply** and wait for the download to finish.
+6. Open **More Actions → Virtual Device Manager** on the welcome screen (or **Tools → Device Manager** inside a project), then click **Create Device**.
+7. Choose a phone and click **Next**. On the **System Image** screen choose the **Android 13.0 / API 33** or **Android 12.0 / API 31** **Google APIs** image you downloaded, then click **Next** → **Finish**. If you only see Android 17, change the API level filter or open **Other Images** to find the older image.
+8. Start the virtual phone and continue with [Setup](#setup) below.
 
 To install KeyDive cleanly in its own folder so it doesn't clash with anything else on your computer, run these three commands one at a time.
 
