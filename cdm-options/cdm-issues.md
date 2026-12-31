@@ -8,7 +8,7 @@ These errors happen in KeyDive or other key-extraction tools while you are creat
 
 | Error message | What it means | How to fix it |
 | --- | --- | --- |
-| `Insufficient functions hooked`, and `SDK API: 37` higher up | Your virtual phone is running Android 17, which KeyDive doesn't support yet. | Create a new virtual phone using Android 12 or 13 — see [Before you start](README.md#before-you-start). |
+| `Insufficient functions hooked`, and `SDK API: 37` higher up | Your virtual phone is running Android 17, which KeyDive doesn't support yet. | Create a new virtual phone in Device Manager using Android 12 or 13 — see [Create the virtual phone with Android 12 or 13](README.md#create-the-virtual-phone-with-android-12-or-13). |
 | `404 Client Error: Not Found` for `kaltura-device-info-release.apk` | The `-a player` option tries to download a test app that is no longer on GitHub. | Run `keydive -kw -a web` instead. |
 | `keydive ... requires protobuf<6.0.0,>=5.29.5, but you have protobuf 3.19.0` | Another key tool installed a different version of `protobuf` than KeyDive needs. | Use only KeyDive, installed in [its own Python folder](README.md#before-you-start). |
 | `Descriptors cannot be created directly` when you run `dump_keys.py` | `dump_keys.py` is an older tool that clashes with the packages KeyDive uses. | Skip `dump_keys.py` and use KeyDive on its own — you only need one tool. |
