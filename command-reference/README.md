@@ -23,6 +23,7 @@ ofscraper [subcommand] [subcommand options]
 | Download everything from every creator, no prompts | `ofscraper --posts all --username ALL --action download` | [Basic Automation with command-line](../using-the-scraper/batch-scraping-and-bot-actions/README.md) |
 | Like posts | `ofscraper --posts timeline --action like` | [Liking/Unliking Post](../using-the-scraper/batch-scraping-and-bot-actions/basic-actions/liking-unliking-post.md) |
 | Run on a schedule | `ofscraper --daemon 60 --posts all --action download` | [Running command in the background](../using-the-scraper/batch-scraping-and-bot-actions/README.md#running-command-in-the-background) |
+| Watch for new posts, messages & livestreams | `ofscraper watch` | [Livestreams & Live TUI](../using-the-scraper/livestreams.md) |
 | Download one post | `ofscraper manual --url <link>` | [Scraping Individual Posts or Media](../using-the-scraper/scraping-individual-posts-or-media.md) |
 | Browse and pick media | `ofscraper post_check --url <link or username>` | [Content Check Modes](../content-check-modes/README.md) |
 | Update the database without downloading | `ofscraper metadata --metadata check` | [Metadata](../page/README.md) |
