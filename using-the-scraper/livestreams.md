@@ -4,7 +4,7 @@ description: Watch and record OnlyFans and Fansly livestreams from the terminal 
 
 # Livestreams & Live TUI
 
-OF-Scraper can record livestreams on both **OnlyFans** and **Fansly**. You can run it headlessly from the command line, or open the interactive **Live TUI** dashboard (**3. Livestreams** on the Home screen, `ofscraper live_tui`, or `ofscraper live --tui`) to watch and control recordings in real time.
+OF-Scraper can watch and record livestreams—and automatically download new posts and messages as they arrive—on both **OnlyFans** and **Fansly**. You can run it headlessly from the command line (`ofscraper watch` or `ofscraper --live-watch`), or open the interactive **Watch / Live TUI** (**3. Watch** on the Home screen, `ofscraper watch --tui`, `ofscraper live_tui`, or `ofscraper live --tui`) to watch and control recordings in real time.
 
 > ℹ️ **New in 3.20.0:** OnlyFans livestreams join directly and save straight to MP4—Playwright and Chromium are no longer needed, and both OnlyFans and Fansly streams are detected the moment they go live.
 
@@ -59,9 +59,31 @@ ofscraper live_tui --once
 | `q` | Quit gracefully (lets active recordings finish closing cleanly) |
 | `Ctrl+X` | Stop recordings and quit immediately |
 
-## Headless livestream commands
+## Watch mode (`ofscraper watch`)
 
-You can also record livestreams without the TUI from the main `ofscraper` command:
+`ofscraper watch` is the shortest way to monitor creators for **new posts**, **new messages**, and **livestreams** in one command on both OnlyFans and Fansly:
+
+```sh
+# Watch all active creators for new posts, messages, and livestreams
+ofscraper watch
+
+# Watch specific creators for new posts and messages only (skip livestreams)
+ofscraper watch creator_one creator_two --areas posts,messages
+
+# Watch on Fansly and scan for new posts/messages every 15 minutes
+ofscraper --site fansly watch --watch-interval 15
+
+# Open the interactive Live TUI dashboard while watching
+ofscraper watch --tui
+```
+
+* **`--areas` / `--watch-areas`:** Choose any combination of `posts` (alias `timeline`), `messages`, and `live` (alias `livestreams`). `ofscraper watch` defaults to `posts,messages,live`; with `--live-watch`, omitting `--watch-areas` watches livestreams plus any configured `--download-new` areas.
+* **New content only:** Only posts and messages published or sent from when Watch starts (with a 5-minute clock-skew margin) are downloaded, along with posts that newly unlock. Older backlog is not downloaded.
+* **How detection works:** OnlyFans uses a real-time socket; Fansly runs periodic scans controlled by `--watch-interval` (default `30` minutes). Use `-mt` / `--mediatype` (for example `-mt videos,images`) to limit which media types are downloaded.
+
+## Headless livestream & watch commands
+
+You can also run headless watching directly from the main `ofscraper` command:
 
 | Option | What it does |
 |---|---|
@@ -72,7 +94,9 @@ You can also record livestreams without the TUI from the main `ofscraper` comman
 | `--live-max` | Max livestreams recorded at the same time (minimum `1`, default `2`) |
 | `--live-chat` | Save live chat alongside recordings (OnlyFans comments & running tip totals as subtitles, plus tips/goals/viewers in the database; Fansly chat as `.jsonl`) |
 | `--live-view` | Open each active stream in VLC while it records (requires VLC; overlays OnlyFans chat when combined with `--live-chat`) |
-| `--download-new <creators>` | *(OnlyFans, with `--live-watch`)* Comma- or space-separated usernames whose new posts, messages, and newly unlocked posts are downloaded as they arrive |
+| `--download-new <creators>` | *(With `--live-watch` / `ofscraper watch`)* Comma- or space-separated usernames (or `all`) whose new posts, messages, and newly unlocked posts are downloaded as they arrive (OnlyFans real-time socket; Fansly periodic scan) |
+| `--watch-areas <areas>` | *(With `--live-watch` / `ofscraper watch`)* Areas to watch: `posts`, `messages`, `live` (also accepts `timeline` / `livestreams`). Only content from when watching starts (with a 5-minute clock-skew margin) and newly unlocked posts are downloaded |
+| `--watch-interval <minutes>` | *(Fansly, with `--live-watch` / `ofscraper watch`)* Minutes between periodic new-post/message scans (minimum `1`, default `30`) |
 | `--mark-read <creators>` | *(OnlyFans, with `--live-watch`)* Comma- or space-separated usernames whose chats are marked as read as messages arrive |
 | `--refresh-users` | Re-fetch your creator list during long watch sessions |
 

@@ -17,7 +17,7 @@ Since 3.16.0 OF-Scraper can download from Fansly as well as OnlyFans. A run uses
 * Other areas (pinned, archived, stories, highlights, streams, profile) are skipped with a log line.
 * **Videos** download in the largest version available, whether Fansly serves them as a direct file, an alternate copy, HLS or DASH. Streamed videos need ffmpeg.
 * **Lists:** `--user-list` and `--black-list` work with your Fansly lists (as of 3.20.0).
-* **Livestream recording** with ffmpeg and instant stream detection (see below).
+* **Livestream recording & Watch mode** with ffmpeg, instant stream detection, and periodic new-post/message watching (see below).
 
 `-u` names match in any case, and an all-digit `-u` or `-eu` value also matches an account id. This applies to `--live` too.
 
@@ -120,6 +120,9 @@ Livestream recording works on both Fansly and OnlyFans (headlessly or with the `
 | `--live-interval` | Seconds between live checks in `--live-watch` (whole number, at least 10; default 60, plus up to 10 seconds of jitter) |
 | `--live-max` | Most livestreams recorded at the same time (whole number, at least 1; default 2) |
 | `--live-chat` | Also save the livestream chat to a `.jsonl` file. Off by default |
+| `--download-new` | With `--live-watch` / `ofscraper --site fansly watch`, periodically scan and download new posts and messages for the named creators (or `all`) |
+| `--watch-areas` | Choose which areas to watch: `posts`, `messages`, `live`. Only content from when watching starts (with a 5-minute clock-skew margin) and newly unlocked posts are downloaded |
+| `--watch-interval` | Minutes between periodic new-post/message scans on Fansly (minimum `1`, default `30`) |
 
 Recordings are saved as MP4 with a `.json` file beside them. If a recording drops, it continues in a new part. Stopping a recording (Ctrl+C with `--live`, or daemon shutdown) tells ffmpeg to finish and close the file, so what was recorded is kept. ffmpeg is killed only if it hasn't exited after 15 seconds.
 
